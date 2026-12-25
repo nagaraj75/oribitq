@@ -1,32 +1,18 @@
-# ORBITQ — The Agent Universe
+# ORBITQ Agent Universe — Homepage Motion Component
 
-A responsive, static homepage showcase for independently built AI agent products.
+This is a standalone preview and scoped component for the **right-side Agent Universe visual only**.
 
-## Run locally
+## Files
+- `preview.html` — isolated visual preview
+- `orbitq-universe.css` — scoped styling and subtle orbital / glow motion
+- `orbitq-universe.js` — small pointer-parallax enhancement
 
-Open `index.html` in a browser. No build step, backend, API key, or package install is required.
+## Guardrails
+This package does not include or alter the site header, hero copy, CTA buttons, statistics, catalog, search, filters, collections, or product URLs.
+It is a component preview, not an update deployed to the live Vercel site.
 
-## Deploy to GitHub Pages
+## Preview
+Open `preview.html` in a browser.
 
-1. Create a GitHub repository (for example `orbitq-agent-universe`).
-2. Upload `index.html`, `styles.css`, and `script.js` to the repository root.
-3. In **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-4. GitHub Pages will provide a public URL after deployment.
-
-## Deploy to Vercel
-
-1. Push this folder to a GitHub repository.
-2. Import the repository in Vercel.
-3. Select **Other** as the framework preset; leave build command and output directory blank/default for static files.
-4. Deploy. You can add a custom domain from Vercel project settings.
-
-## Update an agent
-
-Edit the `agents` array in `script.js`. Each record contains the display name, destination URL, collection, tags, capability domains, icon, accent color, and short description. The page filters the catalog in the browser.
-
-## Notes
-
-- All agent launch links open in a new tab.
-- This is a static showcase; it does not embed or authenticate into the individual agent apps.
-- Google Fonts is used for typography; system fonts remain as fallback if unavailable.
-- ORBITQ is a working brand concept. Check trademark and domain availability before commercial use.
+## Integration
+Place the `.universe` section into the existing right-side hero slot and include the CSS/JS files. Keep the existing homepage markup and styles. If the current site already contains its own agent-orbit SVG/artwork, preserve that artwork and adapt the motion styles to its existing elements rather than replacing it with this preview.
