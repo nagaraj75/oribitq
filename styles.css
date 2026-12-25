@@ -298,7 +298,7 @@ html.intro-active,body.intro-active{overflow:hidden!important}
 .hf-blue{background:rgba(48,118,255,.22);border:1px solid rgba(86,166,255,.45)}
 .hf-violet{background:rgba(138,88,255,.22);border:1px solid rgba(168,124,255,.45)}
 
-.holo-telemetry{bottom:10px;right:8px;left:auto;width:198px}
+.holo-telemetry{bottom:4px;right:2px;left:auto;width:186px;padding:8px 10px}
 .holo-sparkline{width:100%;height:26px;display:block;margin-bottom:6px}
 .holo-metrics{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;border-top:1px solid rgba(110,160,255,.16);padding-top:6px}
 .holo-metrics div{display:flex;flex-direction:column;gap:1px}
@@ -471,4 +471,58 @@ html.intro-active,body.intro-active{overflow:hidden!important}
   box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06);
   margin:0 5% 36px;
 }
+/* Apple-style Minimal Intro Overlay */
+#gateway-intro.gateway-intro-apple{background:#000!important;transition:opacity 1s cubic-bezier(.22,.61,.36,1)}
+#gateway-intro.gateway-intro-apple.is-exiting{opacity:0;transform:none}
+#gateway-intro.gateway-intro-apple #gateway-3d-mount{background:#000}
+#gateway-intro.gateway-intro-apple .gateway-brand-apple{
+  position:absolute!important;
+  inset:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:14px!important;
+  text-align:center!important;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity 1.15s cubic-bezier(.22,.61,.36,1),transform 1.15s cubic-bezier(.22,.61,.36,1);
+  pointer-events:none;
+  z-index:6;
+  background:radial-gradient(ellipse 46% 32% at 50% 50%,rgba(0,0,0,.55),transparent 100%);
+}
+#gateway-intro.gateway-intro-apple .gateway-brand-apple.is-revealed{opacity:1;transform:translateY(0)}
+#gateway-intro.gateway-intro-apple .gateway-logo{
+  font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:clamp(38px,7vw,78px);
+  font-weight:600;
+  letter-spacing:.38em;
+  text-indent:.38em;
+  color:#f5f7fb;
+  text-shadow:0 0 40px rgba(130,205,255,.25);
+  transition:letter-spacing 1.4s cubic-bezier(.22,.61,.36,1),text-indent 1.4s cubic-bezier(.22,.61,.36,1);
+}
+#gateway-intro.gateway-intro-apple .gateway-brand-apple.is-revealed .gateway-logo{letter-spacing:.26em;text-indent:.26em}
+#gateway-intro.gateway-intro-apple .gateway-brand-apple p{
+  margin:0;
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:clamp(13px,1.4vw,17px);
+  font-weight:400;
+  letter-spacing:.04em;
+  color:rgba(218,228,245,.72);
+}
+#gateway-intro.gateway-intro-apple .gateway-controls button{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  color:rgba(240,244,255,.82)!important;
+  backdrop-filter:blur(16px)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  padding:7px 14px!important;
+  font-size:11px!important;
+  letter-spacing:.02em!important;
+}
+#gateway-intro.gateway-intro-apple .gateway-controls button:hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
+#gateway-intro.gateway-intro-apple .gateway-progress{height:1.5px;background:rgba(255,255,255,.08)}
+#gateway-intro.gateway-intro-apple .gateway-progress i{background:linear-gradient(90deg,rgba(220,240,255,.85),rgba(130,205,255,.9));box-shadow:none}
+
 @media(min-width:1580px){.about-band{margin:0 auto 36px}}
