@@ -37,8 +37,9 @@
 .gateway-intro{background:#020611;transition:opacity .85s ease}
 .gateway-intro.is-exiting{opacity:0;pointer-events:none}
 .gateway-scene-frame{position:absolute;inset:0;background:#020611;overflow:hidden}
-.gateway-scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.09);transition:opacity .65s ease,transform 5s cubic-bezier(.16,.7,.2,1)}
-.gateway-scene-image.scene-visible{opacity:1;transform:scale(1)}
+.gateway-scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12) translate3d(1.2%,0,0);transition:opacity 1.05s cubic-bezier(.2,.65,.25,1),transform 5.8s cubic-bezier(.16,.7,.2,1);will-change:opacity,transform}
+.gateway-scene-image.scene-visible{opacity:1;transform:scale(1.015) translate3d(-.6%,0,0)}
+.gateway-scene-image-next{z-index:1}.gateway-scene-image:not(.gateway-scene-image-next){z-index:0}
 .gateway-scene-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,4,12,.12),transparent 30%,rgba(1,4,12,.2) 65%,rgba(1,4,12,.82)),radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.48) 100%);pointer-events:none}
 .gateway-scene-caption{position:absolute;left:clamp(22px,5vw,74px);top:clamp(28px,6vh,65px);color:#d9e6ff;font:600 11px 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 18px #000}
 .gateway-controls{position:absolute;right:clamp(18px,4vw,50px);top:clamp(18px,4vh,40px);display:flex;gap:10px;z-index:10}
@@ -47,16 +48,25 @@
 .gateway-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#42d7ff,#8374ff,#e77bff);box-shadow:0 0 16px #6b8dff;transition:width .2s linear}
 .gateway-intro .gateway-brand{z-index:5}
 @media(max-width:600px){.gateway-controls{right:12px;left:12px;top:12px;justify-content:center}.gateway-controls button{padding:10px 13px}.gateway-scene-caption{top:75px}.gateway-brand{bottom:17%}}
-/* Homepage change is strictly limited to the existing right-side .hero-art visual. */
-.hero-art .orbit{animation:orbitqOrbit 34s linear infinite;transform-origin:center}
-.hero-art .orbit.orbit-b{animation-duration:46s;animation-direction:reverse}
-.hero-art .orbit.orbit-c{animation-duration:58s}
-.hero-art .planet-core{animation:orbitqCorePulse 5.8s ease-in-out infinite}
-.hero-art .node{animation:orbitqNodeFloat 5.5s ease-in-out infinite}
+/* Homepage motion stays within the existing approved .hero-art composition: no orbit rotation or geometry changes. */
+.hero-art .orbit{animation:orbitqOrbitBreath 9s ease-in-out infinite;transform-origin:center}
+.hero-art .orbit-b{animation-delay:-3s}.hero-art .orbit-c{animation-delay:-6s}
+.hero-art .planet-core{animation:orbitqCorePulse 6.5s ease-in-out infinite}
+.hero-art .node{animation:orbitqNodeFloat 7s ease-in-out infinite}
 .hero-art .node-b{animation-delay:-1.2s}.hero-art .node-c{animation-delay:-2.4s}.hero-art .node-d{animation-delay:-3.1s}.hero-art .node-e{animation-delay:-.8s}.hero-art .node-f{animation-delay:-4s}.hero-art .node-g{animation-delay:-2s}
-.hero-art .node i{animation:orbitqNodeGlow 3.6s ease-in-out infinite}
-@keyframes orbitqOrbit{from{rotate:0deg}to{rotate:360deg}}
-@keyframes orbitqCorePulse{0%,100%{filter:drop-shadow(0 0 8px #5a9cff44);scale:1}50%{filter:drop-shadow(0 0 22px #5a9cff99);scale:1.035}}
-@keyframes orbitqNodeFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
-@keyframes orbitqNodeGlow{0%,100%{opacity:.72;box-shadow:0 0 8px currentColor}50%{opacity:1;box-shadow:0 0 18px currentColor}}
-@media(prefers-reduced-motion:reduce){.hero-art .orbit,.hero-art .planet-core,.hero-art .node,.hero-art .node i{animation:none!important}.gateway-scene-image{transition:opacity .2s ease,transform .2s ease}}
+.hero-art .node i{animation:orbitqNodeGlow 4.5s ease-in-out infinite}
+.hero-art .space-grid{animation:orbitqStarDrift 26s ease-in-out infinite alternate}
+@keyframes orbitqOrbitBreath{0%,100%{opacity:.62;filter:drop-shadow(0 0 2px #6abaff22)}50%{opacity:1;filter:drop-shadow(0 0 8px #6abaff55)}}
+@keyframes orbitqCorePulse{0%,100%{filter:drop-shadow(0 0 8px #5a9cff44);scale:1}50%{filter:drop-shadow(0 0 20px #5a9cff88);scale:1.025}}
+@keyframes orbitqNodeFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes orbitqNodeGlow{0%,100%{opacity:.78;box-shadow:0 0 8px currentColor}50%{opacity:1;box-shadow:0 0 16px currentColor}}
+@keyframes orbitqStarDrift{from{transform:translate3d(-2px,1px,0)}to{transform:translate3d(3px,-3px,0)}}
+/* Continuous cinematic atmosphere overlays the supplied scene sequence. */
+.gateway-cinematic-atmosphere{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.gateway-energy{position:absolute;left:50%;top:50%;width:min(68vw,900px);height:min(68vw,900px);border:1px solid rgba(100,190,255,.25);border-radius:50%;transform:translate(-50%,-50%) scale(.38);opacity:0;box-shadow:0 0 45px rgba(78,155,255,.12),inset 0 0 45px rgba(78,155,255,.12);animation:gatewayEnergyExpand 5.8s ease-out infinite}
+.gateway-energy-two{width:min(45vw,650px);height:min(45vw,650px);border-color:rgba(164,119,255,.28);animation-delay:-2.9s}
+.gateway-particle{position:absolute;width:2px;height:2px;left:20%;top:55%;border-radius:50%;background:#bcecff;box-shadow:0 0 15px 4px #73caff88;animation:gatewayParticleTravel 4.2s linear infinite}
+.gateway-particle-two{left:70%;top:30%;animation-delay:-1.4s}.gateway-particle-three{left:45%;top:75%;animation-delay:-2.8s}
+@keyframes gatewayEnergyExpand{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-12deg)}18%{opacity:.6}75%{opacity:.18;transform:translate(-50%,-50%) scale(1.35) rotate(22deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65) rotate(35deg)}}
+@keyframes gatewayParticleTravel{0%{opacity:0;transform:translate3d(0,40px,0) scale(.5)}15%{opacity:.8}80%{opacity:.5}100%{opacity:0;transform:translate3d(35vw,-35vh,0) scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.hero-art .orbit,.hero-art .planet-core,.hero-art .node,.hero-art .node i,.hero-art .space-grid,.gateway-energy,.gateway-particle{animation:none!important}.gateway-scene-image{transition:opacity .2s ease,transform .2s ease}}

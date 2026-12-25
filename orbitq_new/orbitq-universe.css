@@ -1,0 +1,88 @@
+/* ORBITQ homepage right-side Agent Universe motion.
+   Scoped to .universe so it won't restyle the existing homepage. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  background: #070b17; color: #e9f1ff;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.preview-shell { width: min(100%, 1050px); padding: 24px; }
+.universe {
+  position: relative; width: 100%; aspect-ratio: 900 / 520; min-height: 380px;
+  overflow: hidden; isolation: isolate; border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 55%, #142b59 0%, #0b1834 38%, #080d1c 72%, #070b17 100%);
+}
+.universe-stars {
+  position: absolute; inset: 0; opacity: .42;
+  background-image: radial-gradient(1px 1px at 12% 18%, #b8eaff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 73% 22%, #a9c7ff 99%, transparent),
+    radial-gradient(1px 1px at 86% 71%, #b8eaff 99%, transparent),
+    radial-gradient(1px 1px at 26% 77%, #c9b8ff 99%, transparent),
+    radial-gradient(1px 1px at 48% 12%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 60% 86%, #b8eaff 99%, transparent);
+  animation: starDrift 18s ease-in-out infinite alternate;
+}
+.orbit-lines { position: absolute; inset: 3% 1%; width: 98%; height: 94%; }
+.orbit-lines ellipse {
+  fill: none; stroke: #5d8fd8; stroke-width: 1.25; opacity: .28;
+  stroke-dasharray: 4 9; animation: orbitDash 32s linear infinite;
+}
+.orbit-lines ellipse:nth-child(2) { animation-duration: 42s; opacity: .2; }
+.orbit-lines ellipse:nth-child(3) { animation-duration: 50s; opacity: .16; }
+.orbit-lines ellipse:nth-child(4) { animation-duration: 36s; opacity: .24; }
+.orbit-halo {
+  position: absolute; left: 50%; top: 50%; width: 27%; aspect-ratio: 1;
+  transform: translate(-50%,-50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(82,150,255,.22), rgba(46,102,222,.08) 52%, transparent 70%);
+  animation: coreBreath 5s ease-in-out infinite;
+}
+.core {
+  position: absolute; left: 50%; top: 50%; width: 20%; aspect-ratio: 1;
+  transform: translate(-50%,-50%); border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 40% 28%, #203d74, #0c1730 65%);
+  border: 1px solid rgba(125,177,255,.85);
+  box-shadow: 0 0 28px #3b7be655, inset 0 0 25px #5296ff20;
+}
+.core-symbol { font-size: clamp(28px, 5vw, 54px); line-height: 1; color: #8edcff; text-shadow: 0 0 18px #6ecbff; }
+.core-name { margin-top: 10px; letter-spacing: .22em; font-size: clamp(10px, 1.5vw, 16px); }
+.core-subtitle { margin-top: 6px; font-size: clamp(6px, .75vw, 9px); letter-spacing: .2em; color: #91a9d1; }
+.node {
+  position: absolute; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  text-align: center; font-size: clamp(8px, 1.2vw, 13px);
+  animation: nodeFloat 6s ease-in-out infinite;
+}
+.node strong { font-weight: 650; line-height: 1.15; }
+.node small { font-size: clamp(6px, .7vw, 8px); letter-spacing: .12em; color: #a9bddc; }
+.planet {
+  display: block; width: clamp(42px, 8vw, 76px); aspect-ratio: 1; border-radius: 50%;
+  position: relative; background: radial-gradient(circle at 32% 28%, var(--bright), var(--planet) 38%, #081326 75%);
+  box-shadow: 0 0 18px var(--glow), inset -8px -9px 18px #020611aa;
+}
+.planet::after {
+  content: ""; position: absolute; inset: -15%; border-radius: 50%;
+  border: 1px solid var(--glow); transform: rotate(-18deg) scaleX(1.25);
+  box-shadow: 0 0 12px var(--glow); opacity: .7;
+  animation: ringPulse 4.2s ease-in-out infinite;
+}
+.node-audit { left: 9%; top: 27%; --bright:#79dcff; --planet:#187ac8; --glow:#55caff88; }
+.node-eval { right: 8%; top: 24%; --bright:#d6a5ff; --planet:#713bd4; --glow:#b18aff99; animation-delay:-2s; }
+.node-security { left: 18%; bottom: 13%; --bright:#82fff0; --planet:#149b9c; --glow:#52ffe088; animation-delay:-3s; }
+.node-engineering { right: 16%; bottom: 12%; --bright:#ffe2a0; --planet:#bd7929; --glow:#ffbc5b99; animation-delay:-1s; }
+.cap { position: absolute; display: flex; align-items: center; gap: 8px; font-size: clamp(8px, 1.15vw, 12px); color: #c7d8f4; animation: labelGlow 5s ease-in-out infinite; }
+.cap i { width: 8px; height: 8px; border-radius: 50%; background: #64d9ff; box-shadow: 0 0 10px #64d9ff; }
+.cap-build { left: 39%; top: 20%; animation-delay:-1s; }
+.cap-evaluate { left: 57%; top: 10%; animation-delay:-2s; }
+.cap-operate { right: 5%; top: 55%; animation-delay:-3s; }
+.cap-learn { left: 23%; bottom: 18%; animation-delay:-.5s; }
+.cap-simulate { right: 25%; bottom: 18%; animation-delay:-4s; }
+@keyframes coreBreath { 0%,100% { opacity:.65; transform:translate(-50%,-50%) scale(.92); } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.08); } }
+@keyframes nodeFloat { 0%,100% { translate:0 0; } 50% { translate:0 -9px; } }
+@keyframes ringPulse { 0%,100% { opacity:.48; scale:.96; } 50% { opacity:.9; scale:1.04; } }
+@keyframes labelGlow { 0%,100% { opacity:.68; } 50% { opacity:1; text-shadow:0 0 12px #6ccaff66; } }
+@keyframes orbitDash { to { stroke-dashoffset: -240; } }
+@keyframes starDrift { from { transform:translate3d(-4px,2px,0); } to { transform:translate3d(5px,-5px,0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

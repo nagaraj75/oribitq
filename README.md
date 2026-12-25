@@ -1,20 +1,29 @@
-# ORBITQ Consolidated Recovery Build
+# ORBITQ Intro + Homepage Motion Recovery
 
-Based on uploaded Archive.zip. Existing homepage markup, agent catalog, navigation, filters, collections, cards and orbital hero artwork are retained. Repair is limited to intro behavior and safety.
+This update is based on the user's uploaded `ORBITQ-Intro-and-Homepage-Motion-Actual-Source(1).zip`.
 
-## Intro repair
-- Intro overlay is removed after 8.6 seconds plus fade.
-- Skip Intro button and Escape key skip immediately.
-- Sound is user-enabled with Sound On/Off; autoplay restrictions are respected.
-- Sound stops on skip or completion.
-- Watchdog and hard DOM removal avoid trapping visitors if CSS transitions fail.
-- Reduced-motion preference shortens the intro. Homepage remains underneath.
+## Changes made
+- Intro now crossfades between two stacked/preloaded scene images, with longer scene holds and continuous slow camera-like movement rather than fading one image out before the next appears.
+- Added subtle animated energy rings and traveling light particles over the scene sequence to give the transitions a continuous cinematic layer.
+- Sound control is clearly labeled **Enable sound**. Audio begins only after the visitor clicks it (browser autoplay policy), loops while the intro is active, and stops on Skip or automatic completion.
+- Skip button and Escape key end the intro; watchdog removes the overlay if the timeline stalls; reduced-motion preference is respected.
+- Homepage motion is scoped to the existing `.hero-art` elements. Orbit geometry is not rotated or replaced; movement is limited to gentle glow breathing, core pulse, subtle node float and slow star-grid drift.
+- Removed the previous conspicuous whole-orbit rotation treatment.
+- Existing homepage HTML structure, agent catalog data, links, filters, collections, nav, footer and responsive styles were preserved.
+
+## Files changed
+- `index.html`
+- `script.js`
+- `styles.css`
+
+## Checks performed
+- `node --check script.js` passed.
+- Confirmed 13 scene assets and the WAV audio are present.
+- Confirmed intro controls and homepage catalog code remain in source.
+- Confirmed the motion selectors are scoped to the intro overlay or existing `.hero-art`.
+
+## Not yet verified
+This package has not been visually tested in a real browser, across mobile breakpoints, or deployed to Vercel. It is a source-level repair package, not a claim that the live website has changed.
 
 ## Deploy
-1. Back up current Vercel deployment/source.
-2. Extract and deploy the project root containing index.html, styles.css, script.js, and intro-scenes/.
-3. Keep all assets at their relative paths; do not upload only index.html.
-4. Test skip, automatic completion, filters and all agent links.
-5. This source package has not been deployed to your Vercel account.
-
-No agent names, descriptions, URLs, filter logic, homepage sections or layout markup were intentionally changed.
+Back up the current deployment, then deploy the extracted project root with `index.html`, `styles.css`, `script.js`, and `intro-scenes/` together. Keep asset paths relative and test the intro, sound opt-in, Skip/Escape, catalog filters and agent links before publishing.
