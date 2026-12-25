@@ -10,16 +10,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="intro-overlay.css" />
 </head>
 <body>
-  <div id="orbitq-cinematic-intro" class="oq-intro" role="dialog" aria-modal="true" aria-label="ORBITQ cinematic intro">
- <div class="oq-scene-frame"><img class="oq-scene-image oq-visible" src="intro-scenes/scene01.webp" alt=""><div class="oq-scene-vignette"></div>
- <div class="oq-intro-brand"><span>ORBITQ</span><small>One Destination. Many Intelligences.</small></div><div class="oq-intro-caption" aria-live="polite"></div></div>
- <audio id="oq-intro-audio" preload="auto" src="intro-scenes/intro-cinematic-audio.wav"></audio>
- <button class="oq-intro-sound" type="button" aria-pressed="false" aria-label="Turn intro sound on">♫ Sound off</button>
- <button class="oq-intro-skip" type="button">Skip intro <span>↗</span></button><div class="oq-intro-progress"><i></i></div>
-</div>
+  <div id="gateway-intro" class="gateway-intro" aria-label="ORBITQ cinematic gateway intro" role="dialog" aria-modal="true">
+    <div class="gateway-space"></div><div class="gateway-stars"></div><div class="gateway-streaks"></div>
+    <div class="gateway-scene scene-awaken"><span class="gateway-kicker">A NEW INTELLIGENCE FRONTIER</span><div class="gateway-energy"></div></div>
+    <div class="gateway-scene scene-portal"><div class="dimensional-portal"><div class="portal-inner"></div><div class="portal-shimmer"></div></div><span class="portal-label">THE QUANTUM GATEWAY</span></div>
+    <div class="gateway-scene scene-cross"><div class="gateway-tunnel"></div><div class="gateway-cross-text">BEYOND THE THRESHOLD</div></div>
+    <div class="gateway-scene scene-universe"><div class="universe-core"><span>ORBITQ</span><small>THE AGENT UNIVERSE</small></div><div class="universe-world world-a">AUDIT &amp; AUTONOMY</div><div class="universe-world world-b">AGENT EVALUATORS</div><div class="universe-world world-c">SECURE</div><div class="universe-world world-d">SIMULATE</div><div class="universe-world world-e">OPERATE</div></div>
+    <div class="gateway-brand"><div class="gateway-logo">ORBITQ</div><p>One Destination. Many Intelligences.</p><span>ENTER THE AGENT UNIVERSE</span></div>
+    <div class="gateway-controls"><button id="gateway-skip">Skip intro <span>↗</span></button><button id="gateway-sound" aria-pressed="false">Sound off</button></div>
+    <div class="gateway-progress"><i></i></div>
+  </div>
 
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
@@ -62,6 +64,5 @@
   </main>
   <footer><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></span><span>ORBITQ</span></a><span>Independent intelligence. Purpose-built products.</span><span>© <span id="year"></span> ORBITQ</span></footer>
   <script src="script.js"></script>
-  <script src="intro-overlay.js"></script>
 </body>
 </html>

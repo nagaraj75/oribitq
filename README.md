@@ -1,15 +1,20 @@
-# ORBITQ consolidated homepage + cinematic intro
+# ORBITQ Consolidated Recovery Build
 
-This is a consolidated static website project based on the uploaded Archive.zip.
+Based on uploaded Archive.zip. Existing homepage markup, agent catalog, navigation, filters, collections, cards and orbital hero artwork are retained. Repair is limited to intro behavior and safety.
 
-## Included
-- Existing ORBITQ homepage structure, copy, collections, search/filtering and 13 agent destinations retained from the source.
-- Cinematic 13-scene image intro using `intro-scenes/scene01.webp` through `scene13.webp`.
-- Original intro audio WAV, user-controlled Sound on/off button (browser autoplay restrictions mean sound starts only after visitor click).
-- Skip Intro button.
-- Intro is shown once per browser session; after dismissing/finishing it, refreshes in that session go straight to the homepage.
-- Motion CSS is scoped to `.hero-art` only: existing right-side ORBITQ orbital visualization animates; homepage copy and catalog are not restyled.
-- Reduced-motion fallback.
+## Intro repair
+- Intro overlay is removed after 8.6 seconds plus fade.
+- Skip Intro button and Escape key skip immediately.
+- Sound is user-enabled with Sound On/Off; autoplay restrictions are respected.
+- Sound stops on skip or completion.
+- Watchdog and hard DOM removal avoid trapping visitors if CSS transitions fail.
+- Reduced-motion preference shortens the intro. Homepage remains underneath.
 
-## Test
-Serve this folder as a static site or deploy it as the project root on Vercel. Do not upload only the overlay files; deploy the complete folder.
+## Deploy
+1. Back up current Vercel deployment/source.
+2. Extract and deploy the project root containing index.html, styles.css, script.js, and intro-scenes/.
+3. Keep all assets at their relative paths; do not upload only index.html.
+4. Test skip, automatic completion, filters and all agent links.
+5. This source package has not been deployed to your Vercel account.
+
+No agent names, descriptions, URLs, filter logic, homepage sections or layout markup were intentionally changed.

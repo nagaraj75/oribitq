@@ -1,14 +1,13 @@
-// Cinematic gateway intro: replay on every page load and refresh, as requested.
+// ORBITQ Quantum Gateway — fail-safe intro controller. Homepage stays underneath.
 (()=>{
  const overlay=document.getElementById('gateway-intro'); if(!overlay)return;
  const skip=document.getElementById('gateway-skip'), sound=document.getElementById('gateway-sound');
- let audioCtx=null,osc=null,gain=null,soundOn=false,finished=false;
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function finish(){if(finished)return;finished=true;overlay.classList.add('is-exiting');if(osc){try{osc.stop()}catch(e){}osc=null}setTimeout(()=>overlay.classList.add('is-done'),950)}
- function toggleSound(){soundOn=!soundOn;sound.textContent=soundOn?'Sound on':'Sound off';sound.setAttribute('aria-pressed',String(soundOn));if(soundOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=58;gain.gain.value=.025;osc.connect(gain);gain.connect(audioCtx.destination);osc.start()}catch(e){soundOn=false;sound.textContent='Sound unavailable'}}else if(osc){osc.stop();osc=null}}
- skip.addEventListener('click',finish);sound.addEventListener('click',toggleSound);
- if(reduce){overlay.classList.add('reduced-motion-intro');window.setTimeout(finish,1800);return}
- window.setTimeout(finish,9000);
+ let audioCtx=null,osc=null,gain=null,soundOn=false,finished=false,finishTimer=null;
+ const DURATION=8600, EXIT=950;
+ function stopSound(){if(osc){try{osc.stop()}catch(e){};osc=null} if(gain){try{gain.disconnect()}catch(e){};gain=null} if(audioCtx){try{audioCtx.close()}catch(e){};audioCtx=null}}
+ function finish(){if(finished)return;finished=true;if(finishTimer)clearTimeout(finishTimer);stopSound();overlay.classList.add('is-exiting');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('intro-active');setTimeout(()=>{if(overlay&&overlay.parentNode)overlay.parentNode.removeChild(overlay)},EXIT)}
+ function toggleSound(){if(finished)return;soundOn=!soundOn;sound.textContent=soundOn?'♫ Sound on':'♫ Sound off';sound.setAttribute('aria-pressed',String(soundOn));if(soundOn){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(58,audioCtx.currentTime);gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.35);osc.connect(gain);gain.connect(audioCtx.destination);osc.start()}catch(e){soundOn=false;sound.textContent='Sound unavailable';sound.setAttribute('aria-pressed','false')}}else stopSound()}
+ if(skip)skip.addEventListener('click',finish);if(sound)sound.addEventListener('click',toggleSound);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!finished)finish()});finishTimer=setTimeout(finish,DURATION);window.addEventListener('error',()=>setTimeout(finish,1200),{once:true});if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(finish,1400);
 })();
 const agents = [
  {name:'ValuePilot',url:'https://valuepilot-nine.vercel.app/',group:'audit',tags:['Audit','Value','Governance'],domains:['audit','operations'],icon:'↗',color:'#63e0c5',desc:'Multi-agent business value auditing with evidence, challenge and verdicts.'},

@@ -14,24 +14,3 @@
 .oq-intro-sound{position:absolute;right:28px;top:26px;z-index:5;border:1px solid rgba(140,170,255,.34);background:rgba(7,12,29,.55);color:#dce7ff;border-radius:999px;padding:10px 15px;font-family:inherit;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:.04em;backdrop-filter:blur(12px);cursor:pointer;transition:background .25s,border-color .25s}
 .oq-intro-sound:hover,.oq-intro-sound[aria-pressed="true"]{background:rgba(40,65,130,.7);border-color:rgba(120,190,255,.75)}
 @media(max-width:600px){.oq-intro-sound{right:16px;top:16px;padding:9px 12px}}
-
-/* Homepage orbital motion only — keeps existing hero artwork, text, catalog and layout. */
-.hero-art .orbit { animation: oq-orbit-drift 26s linear infinite; transform-origin:center; }
-.hero-art .orbit-b { animation-duration:34s; animation-direction:reverse; }
-.hero-art .orbit-c { animation-duration:42s; }
-.hero-art .planet-core { animation: oq-core-breathe 5s ease-in-out infinite; }
-.hero-art .core-ring { animation: oq-symbol-glow 3.8s ease-in-out infinite; }
-.hero-art .node { animation: oq-node-float 6s ease-in-out infinite; }
-.hero-art .node-b { animation-delay:-1.2s; }
-.hero-art .node-c { animation-delay:-2.4s; }
-.hero-art .node-d { animation-delay:-3.1s; }
-.hero-art .node-e { animation-delay:-.8s; }
-.hero-art .node-f { animation-delay:-4.2s; }
-.hero-art .node-g { animation-delay:-2s; }
-.hero-art .planet-horizon { animation: oq-horizon-pulse 8s ease-in-out infinite; }
-@keyframes oq-orbit-drift { from { rotate:0deg; } to { rotate:360deg; } }
-@keyframes oq-core-breathe { 0%,100% { scale:.98; filter:brightness(.95); } 50% { scale:1.035; filter:brightness(1.16); } }
-@keyframes oq-symbol-glow { 0%,100% { text-shadow:0 0 14px #73aaff; } 50% { text-shadow:0 0 28px #83dfff,0 0 42px #7c75ff; } }
-@keyframes oq-node-float { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
-@keyframes oq-horizon-pulse { 0%,100% { opacity:.8; } 50% { opacity:1; } }
-@media(prefers-reduced-motion:reduce) { .hero-art .orbit,.hero-art .planet-core,.hero-art .core-ring,.hero-art .node,.hero-art .planet-horizon { animation:none!important; } }
