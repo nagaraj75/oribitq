@@ -1,18 +1,15 @@
-# ORBITQ Agent Universe — Homepage Motion Component
+# ORBITQ consolidated homepage + cinematic intro
 
-This is a standalone preview and scoped component for the **right-side Agent Universe visual only**.
+This is a consolidated static website project based on the uploaded Archive.zip.
 
-## Files
-- `preview.html` — isolated visual preview
-- `orbitq-universe.css` — scoped styling and subtle orbital / glow motion
-- `orbitq-universe.js` — small pointer-parallax enhancement
+## Included
+- Existing ORBITQ homepage structure, copy, collections, search/filtering and 13 agent destinations retained from the source.
+- Cinematic 13-scene image intro using `intro-scenes/scene01.webp` through `scene13.webp`.
+- Original intro audio WAV, user-controlled Sound on/off button (browser autoplay restrictions mean sound starts only after visitor click).
+- Skip Intro button.
+- Intro is shown once per browser session; after dismissing/finishing it, refreshes in that session go straight to the homepage.
+- Motion CSS is scoped to `.hero-art` only: existing right-side ORBITQ orbital visualization animates; homepage copy and catalog are not restyled.
+- Reduced-motion fallback.
 
-## Guardrails
-This package does not include or alter the site header, hero copy, CTA buttons, statistics, catalog, search, filters, collections, or product URLs.
-It is a component preview, not an update deployed to the live Vercel site.
-
-## Preview
-Open `preview.html` in a browser.
-
-## Integration
-Place the `.universe` section into the existing right-side hero slot and include the CSS/JS files. Keep the existing homepage markup and styles. If the current site already contains its own agent-orbit SVG/artwork, preserve that artwork and adapt the motion styles to its existing elements rather than replacing it with this preview.
+## Test
+Serve this folder as a static site or deploy it as the project root on Vercel. Do not upload only the overlay files; deploy the complete folder.

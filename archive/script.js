@@ -1,0 +1,34 @@
+// Cinematic gateway intro: replay on every page load and refresh, as requested.
+(()=>{
+ const overlay=document.getElementById('gateway-intro'); if(!overlay)return;
+ const skip=document.getElementById('gateway-skip'), sound=document.getElementById('gateway-sound');
+ let audioCtx=null,osc=null,gain=null,soundOn=false,finished=false;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function finish(){if(finished)return;finished=true;overlay.classList.add('is-exiting');if(osc){try{osc.stop()}catch(e){}osc=null}setTimeout(()=>overlay.classList.add('is-done'),950)}
+ function toggleSound(){soundOn=!soundOn;sound.textContent=soundOn?'Sound on':'Sound off';sound.setAttribute('aria-pressed',String(soundOn));if(soundOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=58;gain.gain.value=.025;osc.connect(gain);gain.connect(audioCtx.destination);osc.start()}catch(e){soundOn=false;sound.textContent='Sound unavailable'}}else if(osc){osc.stop();osc=null}}
+ skip.addEventListener('click',finish);sound.addEventListener('click',toggleSound);
+ if(reduce){overlay.classList.add('reduced-motion-intro');window.setTimeout(finish,1800);return}
+ window.setTimeout(finish,9000);
+})();
+const agents = [
+ {name:'ValuePilot',url:'https://valuepilot-nine.vercel.app/',group:'audit',tags:['Audit','Value','Governance'],domains:['audit','operations'],icon:'↗',color:'#63e0c5',desc:'Multi-agent business value auditing with evidence, challenge and verdicts.'},
+ {name:'VEYRAxis',url:'https://veyraxis.vercel.app/',group:'audit',tags:['Autonomy','Workflow','Control'],domains:['operations'],icon:'V',color:'#b49bff',desc:'An autonomous AI operator for workflow execution within defined rules.'},
+ {name:'Taskflow One',url:'https://taskflow-one-eosin.vercel.app/',group:'audit',tags:['Tasks','Planning','Execution'],domains:['engineering','operations'],icon:'⇢',color:'#64caff',desc:'Agent-led task flow to organize work, coordinate steps and move goals toward completion.'},
+ {name:'AutoEvalAI',url:'https://autoevalai.vercel.app/',group:'audit',tags:['Evaluate','Improve','Adapt'],domains:['evaluation','knowledge'],icon:'∞',color:'#a4a0ff',desc:'An agentic evaluation experience focused on assessing outcomes and enabling continuous improvement.'},
+ {name:'SandboxGuard AI',url:'https://sandboxgaurdai.vercel.app/',group:'audit',tags:['Security','Isolation','Policy'],domains:['security','engineering'],icon:'⬡',color:'#8ad7ff',desc:'A security and governance layer to isolate, scan and approve agent actions.'},
+ {name:'TeamNexus AI',url:'https://teamnexusai.vercel.app/',group:'audit',tags:['Team','Governance','Scale'],domains:['operations','knowledge'],icon:'♧',color:'#b49bff',desc:'An enterprise agent control plane for shared, governed and measurable AI adoption.'},
+ {name:'Incidenta AI',url:'https://incidentaai.vercel.app/',group:'audit',tags:['Incident','RCA','Resolve'],domains:['engineering','operations'],icon:'⌁',color:'#ffbd73',desc:'Autonomous incident investigation and resolution with root-cause analysis.'},
+ {name:'TwinForge AI',url:'https://twinforgeai.vercel.app/',group:'audit',tags:['Simulation','Impact','Risk'],domains:['engineering','security'],icon:'◇',color:'#60ddf4',desc:'Engineering simulation with a living digital twin to assess impact and risk before execution.'},
+ {name:'Mnemora AI',url:'https://mnemoraai.vercel.app/',group:'audit',tags:['Memory','Knowledge','Continuity'],domains:['knowledge','operations'],icon:'▱',color:'#9c9bff',desc:'Multi-agent organizational memory for preserving, verifying and retrieving trusted knowledge.'},
+ {name:'AI Interviewer',url:'https://ai-interviewer-psi-eight.vercel.app/',group:'evaluation',tags:['Interview','Assessment','Talent'],domains:['evaluation'],icon:'◉',color:'#b49bff',desc:'AI-driven interviewing and assessment for evaluating candidate skills and responses.'},
+ {name:'PyAIEvalX',url:'https://pyaievalx.vercel.app/',group:'evaluation',tags:['Python','Analytics','Skills'],domains:['evaluation','engineering'],icon:'⌘',color:'#71caff',desc:'Python and data analytics self-assessment with structured evaluation.'},
+ {name:'AgentForge',url:'https://agentforge-murex.vercel.app/',group:'evaluation',tags:['Coding','Assessment','Practice'],domains:['evaluation','engineering'],icon:'⬡',color:'#b49bff',desc:'An agentic Python mock assessment for evaluating coding ability.'},
+ {name:'ProfileX AI',url:'https://profilexai.vercel.app/',group:'evaluation',tags:['Profile','Evaluation','Insights'],domains:['evaluation','operations'],icon:'▣',color:'#71baff',desc:'Universal profile evaluation with structured and actionable insights.'}
+];
+const iconBg = color => `${color}18`;
+function card(a){return `<article class="agent-card" style="--icon:${a.color};--icon-bg:${iconBg(a.color)};--glow:${a.color}"><div class="card-top"><div class="agent-icon">${a.icon}</div><h3>${a.name}</h3></div><p>${a.desc}</p><div class="tags">${a.tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="visit" href="${a.url}" target="_blank" rel="noopener noreferrer">Visit Agent ↗</a></article>`}
+const auditGrid=document.querySelector('#audit-grid'), evalGrid=document.querySelector('#evaluation-grid'), empty=document.querySelector('#empty-state');
+auditGrid.innerHTML=agents.filter(a=>a.group==='audit').map(card).join('');evalGrid.innerHTML=agents.filter(a=>a.group==='evaluation').map(card).join('');
+let active='all';function filterAgents(){const query=(document.querySelector('#search')?.value||'').toLowerCase();const visible=agents.filter(a=>(active==='all'||a.group===active||a.domains.includes(active))&&(`${a.name} ${a.desc} ${a.tags.join(' ')}`).toLowerCase().includes(query));auditGrid.innerHTML=visible.filter(a=>a.group==='audit').map(card).join('');evalGrid.innerHTML=visible.filter(a=>a.group==='evaluation').map(card).join('');document.querySelector('.section-heading:not(.evaluator-heading)').style.display=visible.some(a=>a.group==='audit')?'flex':'none';document.querySelector('.evaluator-heading').style.display=visible.some(a=>a.group==='evaluation')?'flex':'none';empty.style.display=visible.length?'none':'block';}
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===btn));filterAgents();}));document.querySelectorAll('[data-filter-link]').forEach(link=>link.addEventListener('click',()=>{active=link.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===active));filterAgents();}));
+document.querySelector('.menu-toggle').addEventListener('click',()=>document.querySelector('.topbar nav').classList.toggle('open'));document.querySelector('#year').textContent=new Date().getFullYear();
