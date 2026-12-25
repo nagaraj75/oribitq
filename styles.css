@@ -175,3 +175,95 @@ body.portal-arrived .gateway-arch{animation:gatewayArchArrive .95s cubic-bezier(
 @media(max-width:1150px){.hero-art{height:380px}.gateway-arch{width:195px;height:262px}.portal-pedestal{width:240px}.pedestal-ring.ring-outer{width:240px}}
 @media(max-width:760px){.hero-art{height:320px;margin-top:8px}.gateway-arch{width:162px;height:220px;top:45%}.gateway-arch-core .core-name{font-size:15px}.gateway-arch-core small{font-size:7.5px}.portal-pedestal{width:210px;bottom:14px}.pedestal-ring.ring-outer{width:210px;height:40px}.pedestal-ring.ring-inner{width:145px;height:26px}.hero-art .node{padding:5px 9px 5px 6px}.hero-art .node em{font-size:10px}.hero-art .node i{width:12px;height:12px}.hero-art .node-a{left:2%;top:34%}.hero-art .node-b{left:16%;top:9%}.hero-art .node-c{right:3%;top:17%}.hero-art .node-e{right:1%;top:49%}.hero-art .node-f{right:4%;bottom:18%}.hero-art .node-g{left:4%;bottom:18%}}
 @media(prefers-reduced-motion:reduce){.gateway-arch,.gateway-arch-swirl,.gateway-arch-light,.holo-rays,.gateway-spark{animation:none!important}.gw-world{transition:none!important}}
+
+/* ==========================================================================
+   Audit Fix Pass (P0–P2): Mobile Overflow, Hero Craft, Balanced Grids
+   ========================================================================== */
+html,body,main{max-width:100%;overflow-x:clip}
+.ambient-two{right:0;opacity:.09}
+
+/* P0: Mobile intro controls always fit inside viewport & stay clickable */
+#gateway-intro .gateway-scene-caption{background:rgba(4,9,24,.58);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;border:1px solid rgba(155,190,255,.22)}
+@media(max-width:600px){
+  #gateway-intro .gateway-controls{top:12px!important;left:12px!important;right:12px!important;bottom:auto!important;width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:8px!important}
+  #gateway-intro .gateway-controls button{padding:8px 12px!important;font-size:11px!important}
+  #gateway-intro .gateway-scene-caption{left:12px;top:58px;font-size:10px;letter-spacing:.18em}
+}
+
+/* P0: Contain hero orbital arcs on all viewports so zero horizontal overflow occurs */
+.hero{overflow-x:clip}
+.hero-art{overflow:hidden;border-radius:20px}
+@media(max-width:760px){
+  .hero-art .orbit-a{width:310px;height:105px}
+  .hero-art .orbit-b{width:270px;height:165px}
+  .hero-art .orbit-c{width:340px;height:185px}
+  .holo-rays{width:260px;height:210px}
+}
+
+/* P2: Sharper architectural dimensional gateway + high-contrast text scrim + grounded pedestal */
+.gateway-arch{width:228px;height:304px;top:45%;border-radius:118px 118px 26px 26px;filter:drop-shadow(0 0 28px rgba(58,132,255,.42)) drop-shadow(0 18px 34px rgba(0,0,0,.65))}
+.gateway-arch-outer{padding:2.5px;background:linear-gradient(165deg,#8ff0ff 0%,#3d6dff 36%,#8c62ff 72%,#4cc8ff 100%);box-shadow:0 0 26px rgba(72,190,255,.35),inset 0 0 18px rgba(130,90,255,.3)}
+.gateway-arch-mid{inset:10px;border-radius:108px 108px 20px 20px;border:1px solid rgba(170,235,255,.55);background:linear-gradient(180deg,rgba(12,22,52,.55),rgba(4,8,22,.82))}
+.gateway-arch-core{inset:17px;border-radius:100px 100px 14px 14px;background:radial-gradient(ellipse at 50% 38%,rgba(140,224,255,.52) 0%,rgba(66,86,232,.5) 26%,rgba(16,16,58,.92) 62%,#040714 100%);box-shadow:inset 0 0 32px rgba(90,175,255,.45)}
+.gateway-arch-scrim{position:absolute;left:50%;top:50%;width:155px;height:86px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(4,8,24,.78) 0%,rgba(4,8,24,.45) 58%,transparent 100%);z-index:1;pointer-events:none}
+.gateway-arch-core .core-name{font-size:21px;letter-spacing:.28em;text-shadow:0 2px 16px rgba(0,0,0,.9),0 0 22px rgba(120,218,255,.85)}
+.gateway-arch-core small{color:#dbeaff;text-shadow:0 1px 10px rgba(0,0,0,.95)}
+
+.portal-pedestal{bottom:10px;width:300px;height:64px}
+.pedestal-ring.ring-outer{width:300px;height:48px;background:radial-gradient(ellipse at center,rgba(18,36,84,.95) 0%,rgba(5,10,26,.98) 72%,transparent 100%);border:1.5px solid rgba(90,196,255,.55);box-shadow:0 12px 30px rgba(0,0,0,.7),0 0 26px rgba(64,154,255,.35)}
+.pedestal-ring.ring-inner{width:206px;height:30px;border:1px solid rgba(154,116,255,.72);box-shadow:0 0 20px rgba(105,195,255,.5)}
+.pedestal-core{width:118px;height:14px;background:radial-gradient(ellipse,#e8fbff 0%,#5fd5ff 36%,#7b5bff 75%,transparent 100%);box-shadow:0 0 26px rgba(96,220,255,.85)}
+
+/* Harmonize Build orb with cool blue/violet/cyan/mint palette */
+.hero-art .node-b i{background:radial-gradient(circle at 32% 30%,#e2f0ff,#6f8fff 58%,#223b9e);box-shadow:0 0 16px #7d9bff}
+
+@media(max-width:760px){
+  .gateway-arch{width:166px;height:224px;top:45%;border-radius:88px 88px 20px 20px}
+  .gateway-arch-mid{border-radius:80px 80px 15px 15px}
+  .gateway-arch-core{border-radius:74px 74px 10px 10px}
+  .gateway-arch-scrim{width:120px;height:66px}
+  .portal-pedestal{width:224px;bottom:10px}
+  .pedestal-ring.ring-outer{width:224px;height:38px}
+  .pedestal-ring.ring-inner{width:152px;height:24px}
+}
+
+/* P2: Balanced desktop catalog grids (9 cards = 3×3, 4 cards = 1×4) */
+#audit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#evaluation-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){
+  #audit-grid,#evaluation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  #audit-grid,#evaluation-grid{grid-template-columns:1fr}
+}
+
+/* P2: Mobile stats divider, filter scroll fade mask, and clean stacked section header */
+@media(max-width:760px){
+  .stats div:nth-child(3){border-right:0;padding-right:0}
+  .filter-row{padding-right:28px;-webkit-mask-image:linear-gradient(to right,#000 84%,transparent 100%);mask-image:linear-gradient(to right,#000 84%,transparent 100%)}
+  .section-heading{flex-direction:column;align-items:flex-start;gap:8px}
+  .section-heading>a{margin-top:0;padding-left:18px}
+}
+
+/* ==========================================================================
+   Real-time Procedural Canvas Intro + Live Holographic Hero
+   ========================================================================== */
+html.intro-active,body.intro-active{overflow:hidden!important}
+#gateway-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;background:#02040a}
+#gateway-intro .gateway-worlds-reveal{z-index:4}
+#gateway-intro .gw-world{transition:opacity .45s ease;will-change:left,top,opacity}
+#gateway-intro .gateway-scene-caption{z-index:6}
+#gateway-intro .gateway-brand{z-index:6}
+#gateway-intro .gateway-progress{z-index:10}
+
+#hero-universe-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+.hero-art{background:transparent;overflow:hidden;border-radius:20px}
+.hero-art:before{display:none}
+.hero-art .node i{border:1px solid rgba(255,255,255,.55)}
+.hero-center-label{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:3;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:5px}
+.hero-center-label .core-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:.28em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 24px rgba(120,220,255,.9)}
+.hero-center-label small{font-family:'Space Grotesk',sans-serif;font-size:9px;letter-spacing:.26em;color:#dbeaff;text-shadow:0 1px 10px rgba(0,0,0,.95)}
+@media(max-width:760px){
+  .hero-center-label .core-name{font-size:15px;letter-spacing:.22em}
+  .hero-center-label small{font-size:7.5px;letter-spacing:.2em}
+}

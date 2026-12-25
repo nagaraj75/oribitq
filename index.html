@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#070b16" />
   <meta name="description" content="ORBITQ — discover a constellation of purpose-built, independently developed AI agents." />
   <title>ORBITQ — The Agent Universe</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%23070b16'/%3E%3Ccircle cx='24' cy='24' r='11' stroke='%2365cfff' stroke-width='2.5'/%3E%3Cellipse cx='24' cy='24' rx='19' ry='7' transform='rotate(-28 24 24)' stroke='%239a75ff' stroke-width='2'/%3E%3Ccircle cx='33' cy='15' r='3.5' fill='%23a18bff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,31 +14,23 @@
 </head>
 <body>
   <div id="gateway-intro" class="gateway-intro" aria-label="ORBITQ cinematic gateway intro" role="dialog" aria-modal="true">
-    <div class="gateway-scene-frame">
-      <img id="gateway-scene-image" class="gateway-scene-image scene-visible" src="intro-scenes/scene05.webp" alt="" />
-      <img id="gateway-scene-image-next" class="gateway-scene-image gateway-scene-image-next" src="intro-scenes/scene08.webp" alt="" />
-      <div class="gateway-scene-vignette"></div>
-      <div class="gateway-cinematic-atmosphere" aria-hidden="true">
-        <i class="gateway-spark"></i>
-        <i class="gateway-energy gateway-energy-one"></i>
-        <i class="gateway-energy gateway-energy-two"></i>
-        <i class="gateway-particle gateway-particle-one"></i>
-        <i class="gateway-particle gateway-particle-two"></i>
-        <i class="gateway-particle gateway-particle-three"></i>
-      </div>
-      <div class="gateway-worlds-reveal" aria-hidden="true">
-        <span class="gw-world gw-w1">Audit</span>
-        <span class="gw-world gw-w2">Build</span>
-        <span class="gw-world gw-w3">Secure</span>
-        <span class="gw-world gw-w4">Evaluate</span>
-        <span class="gw-world gw-w5">Operate</span>
-        <span class="gw-world gw-w6">Simulate</span>
-        <span class="gw-world gw-w7">Learn</span>
-      </div>
-      <div class="gateway-scene-caption" aria-live="polite">SCENE 1 · THE AWAKENING</div>
-      <div class="gateway-brand"><div class="gateway-logo">ORBITQ</div><p>One Destination. Many Intelligences.</p><span>ENTER THE AGENT UNIVERSE</span></div>
+    <canvas id="gateway-canvas" aria-hidden="true"></canvas>
+    <div class="gateway-worlds-reveal" aria-hidden="true">
+      <span class="gw-world gw-w1">Audit</span>
+      <span class="gw-world gw-w2">Build</span>
+      <span class="gw-world gw-w3">Secure</span>
+      <span class="gw-world gw-w4">Evaluate</span>
+      <span class="gw-world gw-w5">Operate</span>
+      <span class="gw-world gw-w6">Simulate</span>
+      <span class="gw-world gw-w7">Learn</span>
     </div>
-    <audio id="gateway-intro-audio" preload="auto" src="intro-scenes/intro-cinematic-audio.wav"></audio>
+    <div class="gateway-scene-caption" aria-live="polite">THE AWAKENING</div>
+    <div class="gateway-brand">
+      <div class="gateway-logo">ORBITQ</div>
+      <p>One Destination. Many Intelligences.</p>
+      <span>ENTER THE AGENT UNIVERSE</span>
+    </div>
+    <audio id="gateway-intro-audio" preload="none" src="intro-scenes/intro-cinematic-audio.wav"></audio>
     <div class="gateway-controls"><button id="gateway-sound" type="button" aria-pressed="false" aria-label="Unmute intro sound">♫ Sound off</button><button id="gateway-skip" type="button">Skip intro <span>↗</span></button></div>
     <div class="gateway-progress"><i></i></div>
   </div>
@@ -60,21 +53,11 @@
         <div class="hero-actions"><a class="button primary" href="#agents">Explore agents <span>→</span></a><a class="button secondary" href="#about"><span class="play">▶</span> Discover ORBITQ</a></div>
         <div class="stats"><div><strong>13</strong><span>AI Agents</span></div><div><strong>2</strong><span>Collections</span></div><div><strong>6+</strong><span>Capability Domains</span></div><div class="production-stat"><strong>✧</strong><span>Production Ready<br>Deployed &amp; Accessible</span></div></div>
       </div>
-      <div class="hero-art" aria-label="Monumental dimensional gateway and floating category worlds">
-        <div class="space-grid"></div>
-        <div class="holo-rays" aria-hidden="true"></div>
-        <div class="orbit orbit-a" aria-hidden="true"></div>
-        <div class="orbit orbit-b" aria-hidden="true"></div>
-        <div class="orbit orbit-c" aria-hidden="true"></div>
-        <div class="gateway-arch" role="img" aria-label="ORBITQ monumental dimensional portal">
-          <div class="gateway-arch-outer"></div>
-          <div class="gateway-arch-mid"></div>
-          <div class="gateway-arch-core">
-            <div class="gateway-arch-swirl"></div>
-            <div class="gateway-arch-light"></div>
-            <div class="core-name">ORBITQ</div>
-            <small>AGENT UNIVERSE</small>
-          </div>
+      <div class="hero-art" aria-label="Live holographic ORBITQ Agent Universe gateway">
+        <canvas id="hero-universe-canvas" aria-hidden="true"></canvas>
+        <div class="hero-center-label" aria-hidden="true">
+          <div class="core-name">ORBITQ</div>
+          <small>AGENT UNIVERSE</small>
         </div>
         <span class="node node-a"><i></i><em>Audit</em></span>
         <span class="node node-b"><i></i><em>Build</em></span>
@@ -83,17 +66,12 @@
         <span class="node node-e"><i></i><em>Operate</em></span>
         <span class="node node-f"><i></i><em>Simulate</em></span>
         <span class="node node-g"><i></i><em>Learn</em></span>
-        <div class="portal-pedestal" aria-hidden="true">
-          <div class="pedestal-ring ring-outer"></div>
-          <div class="pedestal-ring ring-inner"></div>
-          <div class="pedestal-core"></div>
-        </div>
       </div>
     </section>
 
     <section class="catalog" id="agents">
       <div class="filter-row" id="collections">
-        <button class="filter active" data-filter="all">All agents <b>13</b></button><button class="filter" data-filter="audit">Auditing & Autonomous <b>9</b></button><button class="filter" data-filter="evaluation">Agentic Evaluators <b>4</b></button><button class="filter" data-filter="security">◈ Security</button><button class="filter" data-filter="engineering">⌘ Engineering</button><button class="filter" data-filter="operations">◎ Operations</button><button class="filter" data-filter="evaluation">◇ Evaluation</button><button class="filter" data-filter="knowledge">▣ Knowledge</button>
+        <button class="filter active" data-filter="all">All agents <b>13</b></button><button class="filter" data-filter="audit">Auditing & Autonomous <b>9</b></button><button class="filter" data-filter="evaluation">Agentic Evaluators <b>4</b></button><button class="filter" data-filter="domain:security">◈ Security</button><button class="filter" data-filter="domain:engineering">⌘ Engineering</button><button class="filter" data-filter="domain:operations">◎ Operations</button><button class="filter" data-filter="domain:evaluation">◇ Evaluation</button><button class="filter" data-filter="domain:knowledge">▣ Knowledge</button>
       </div>
       <div class="section-heading"><div><span class="section-line blue"></span><h2>Auditing & Autonomous Intelligence <em>(9)</em></h2><p>Agents for governance, security, operations, reliability and engineering intelligence.</p></div><a href="#agents" data-filter-link="audit">View collection <span>→</span></a></div>
       <div class="agent-grid" id="audit-grid"></div>
