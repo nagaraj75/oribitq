@@ -1,13 +1,13 @@
-// Cinematic gateway intro: first visit plays; repeat visits arrive directly at the preserved homepage.
+// Cinematic gateway intro: replay on every page load and refresh, as requested.
 (()=>{
  const overlay=document.getElementById('gateway-intro'); if(!overlay)return;
  const skip=document.getElementById('gateway-skip'), sound=document.getElementById('gateway-sound');
- const seenKey='orbitq-gateway-seen-v1'; let audioCtx=null,osc=null,gain=null,soundOn=false,finished=false;
+ let audioCtx=null,osc=null,gain=null,soundOn=false,finished=false;
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function finish(){if(finished)return;finished=true;overlay.classList.add('is-exiting');try{localStorage.setItem(seenKey,'1')}catch(e){} if(osc){try{osc.stop()}catch(e){}osc=null}setTimeout(()=>overlay.classList.add('is-done'),950)}
+ function finish(){if(finished)return;finished=true;overlay.classList.add('is-exiting');if(osc){try{osc.stop()}catch(e){}osc=null}setTimeout(()=>overlay.classList.add('is-done'),950)}
  function toggleSound(){soundOn=!soundOn;sound.textContent=soundOn?'Sound on':'Sound off';sound.setAttribute('aria-pressed',String(soundOn));if(soundOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=58;gain.gain.value=.025;osc.connect(gain);gain.connect(audioCtx.destination);osc.start()}catch(e){soundOn=false;sound.textContent='Sound unavailable'}}else if(osc){osc.stop();osc=null}}
  skip.addEventListener('click',finish);sound.addEventListener('click',toggleSound);
- try{if(localStorage.getItem(seenKey)||reduce){overlay.classList.add('is-done');return}}catch(e){}
+ if(reduce){overlay.classList.add('reduced-motion-intro');window.setTimeout(finish,1800);return}
  window.setTimeout(finish,9000);
 })();
 const agents = [
