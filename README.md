@@ -1,5 +1,20 @@
-# ORBITQ — Cinematic + Interactive Agent Universe
+# ORBITQ — Full Cinematic Quantum Gateway Intro
 
-Responsive 13-agent showcase. First visit features a ~7.4 second Quantum Gateway intro with Skip Intro and Escape. The orbital hero animates and category worlds navigate to collections/search. Reduced-motion accessibility is respected and existing agent links are preserved.
+This package preserves the existing ORBITQ Agent Hub homepage and agent catalog, and replaces the intro layer with a cinematic dimensional gateway sequence.
 
-Deploy as a static site on Vercel; no build command required. Upload the contents of this folder to your GitHub repository.
+## Opening
+- Dark space and an awakening energy source
+- A monumental, vertical dimensional portal materializes
+- Luminous layered gateway opens with blue-violet energy
+- Camera-style hyperspace burst and forward zoom transition
+- Intro fades into the existing homepage
+
+## Experience
+- About 8 seconds on first visit in a browser session
+- Skip Intro button and Escape key
+- Intro skipped on subsequent page visits in the same session
+- Responsive layout and prefers-reduced-motion support
+- Existing homepage content and agent URLs preserved
+
+## Deploy
+Upload the contents of `orbitq-site` to GitHub and redeploy on Vercel as a static site. No build command is required.

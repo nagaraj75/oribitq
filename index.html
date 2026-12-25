@@ -11,7 +11,26 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body><div class="cinematic-intro" id="cinematic-intro"><div class="intro-stars"></div><div class="intro-vortex"></div><div class="intro-gateway"><span class="gateway-ring ring-one"></span><span class="gateway-ring ring-two"></span><span class="gateway-ring ring-three"></span><div class="intro-core"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></div></div><div class="intro-copy"><span class="intro-kicker">A NEW INTELLIGENCE FRONTIER</span><h1>Enter the <em>Agent Universe</em></h1><p>One Destination. Many Intelligences.</p></div><button class="intro-skip" id="skip-intro">Skip intro ↗</button><div class="intro-progress"><i></i></div></div><div class="universe-transition"></div>
+<body>
+
+  <div class="gateway-intro" id="gateway-intro" role="dialog" aria-label="ORBITQ cinematic gateway introduction">
+    <div class="gateway-space"></div>
+    <div class="gateway-nebula"></div>
+    <div class="gateway-portal" aria-hidden="true">
+      <div class="portal-outer"></div><div class="portal-rune"></div>
+      <div class="portal-inner"></div><div class="portal-opening"></div>
+      <div class="portal-energy"></div><div class="portal-glint"></div>
+    </div>
+    <div class="gateway-stars"></div><div class="gateway-streaks"></div>
+    <div class="gateway-title">
+      <span class="gateway-eyebrow">A NEW INTELLIGENCE FRONTIER</span>
+      <h1>Enter the <em>Agent Universe</em></h1>
+      <p>One Destination. Many Intelligences.</p>
+    </div>
+    <button class="gateway-skip" id="gateway-skip">Skip intro <span>↗</span></button>
+    <div class="gateway-timeline"><i></i></div>
+  </div>
+
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="ORBITQ home"><span class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></span><span>ORBITQ</span></a>
@@ -24,9 +43,9 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> THE QUANTUM GATEWAY · AGENT UNIVERSE</div>
-        <h1>Enter the<br><span>Agent Universe.</span></h1>
-        <p>A constellation of independent intelligences. Explore purpose-built agents across auditing, evaluation, security, operations and beyond.</p><div class="hero-note"><span class="live-dot"></span> 13 independent products · Ready to explore</div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> THE AGENT UNIVERSE</div>
+        <h1>A constellation of<br>purpose-built <span>AI agents.</span></h1>
+        <p>Discover independently built AI agents for engineering, operations, security, evaluation and more. Each one designed for a different challenge.</p><div class="hero-note"><span class="live-dot"></span> 13 independent products · Ready to explore</div>
         <div class="hero-actions"><a class="button primary" href="#agents">Explore agents <span>→</span></a><a class="button secondary" href="#about"><span class="play">▶</span> Discover ORBITQ</a></div>
         <div class="stats"><div><strong>13</strong><span>AI agents</span></div><div><strong>2</strong><span>Collections</span></div><div><strong>6+</strong><span>Capability domains</span></div></div>
       </div>
@@ -34,7 +53,7 @@
         <div class="space-grid"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
         <div class="planet-core"><div class="core-ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></div><div class="core-name">ORBITQ</div><small>AGENT UNIVERSE</small></div>
         <span class="node node-a"><i></i> Audit</span><span class="node node-b"><i></i> Build</span><span class="node node-c"><i></i> Secure</span><span class="node node-d"><i></i> Evaluate</span><span class="node node-e"><i></i> Operate</span><span class="node node-f"><i></i> Simulate</span><span class="node node-g"><i></i> Learn</span>
-        <div class="category-world world-a" data-world="audit"><span class="world-orb"></span><b>Auditing &amp;<br>Autonomous</b><small>9 AGENTS</small></div><div class="category-world world-b" data-world="evaluation"><span class="world-orb"></span><b>Agentic<br>Evaluators</b><small>4 AGENTS</small></div><div class="category-world world-c" data-world="security"><span class="world-orb"></span><b>Security</b><small>TRUST &amp; CONTROL</small></div><div class="category-world world-d" data-world="engineering"><span class="world-orb"></span><b>Engineering</b><small>BUILD &amp; SIMULATE</small></div><div class="planet-horizon"></div>
+        <div class="planet-horizon"></div>
       </div>
     </section>
 

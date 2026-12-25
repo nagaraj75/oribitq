@@ -23,5 +23,23 @@ document.querySelector('.menu-toggle').addEventListener('click',()=>{const nav=d
 document.querySelector('#search')?.addEventListener('input',filterAgents);
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('#search')?.focus();}});document.querySelector('#year').textContent=new Date().getFullYear();
 
-// First-visit Quantum Gateway intro and clickable category worlds
-(()=>{const intro=document.getElementById('cinematic-intro'),skip=document.getElementById('skip-intro');if(!intro)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let seen=false;try{seen=sessionStorage.getItem('orbitq-intro-seen')==='1'}catch(e){}const close=()=>{intro.classList.add('intro-done');document.body.classList.remove('intro-active');try{sessionStorage.setItem('orbitq-intro-seen','1')}catch(e){}setTimeout(()=>intro.remove(),1100)};if(seen||reduced){intro.classList.add('intro-done');setTimeout(()=>intro.remove(),50)}else{document.body.classList.add('intro-active');setTimeout(close,7400)}if(skip)skip.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected)close()});document.querySelectorAll('.category-world').forEach(w=>w.addEventListener('click',()=>{const k=w.dataset.world,f=document.querySelector(`.filter[data-filter="${k}"]`);if(k==='audit'||k==='evaluation'){if(f)f.click()}else{const s=document.querySelector('#search');if(s){s.value=k;s.dispatchEvent(new Event('input',{bubbles:true}))}}document.querySelector('#agents')?.scrollIntoView({behavior:reduced?'auto':'smooth'})}))})();
+// Quantum Gateway intro: brief cinematic portal, hyperspace burst, then the original homepage.
+(() => {
+  const intro = document.getElementById('gateway-intro');
+  const skip = document.getElementById('gateway-skip');
+  if (!intro) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visited = false;
+  try { visited = sessionStorage.getItem('orbitq-gateway-seen') === '1'; } catch (_) {}
+  const finish = () => {
+    if (!intro.isConnected || intro.classList.contains('gateway-flight')) return;
+    intro.classList.add('gateway-flight');
+    try { sessionStorage.setItem('orbitq-gateway-seen', '1'); } catch (_) {}
+    window.setTimeout(() => intro.classList.add('gateway-exit'), reduced ? 0 : 1250);
+    window.setTimeout(() => intro.remove(), reduced ? 50 : 2400);
+  };
+  if (visited || reduced) { intro.remove(); return; }
+  window.setTimeout(finish, 6900);
+  if (skip) skip.addEventListener('click', finish);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); });
+})();
