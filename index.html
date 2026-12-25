@@ -12,23 +12,15 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-  <div class="gateway-intro" id="gateway-intro" role="dialog" aria-label="ORBITQ cinematic gateway introduction">
-    <div class="gateway-space"></div>
-    <div class="gateway-nebula"></div>
-    <div class="gateway-portal" aria-hidden="true">
-      <div class="portal-outer"></div><div class="portal-rune"></div>
-      <div class="portal-inner"></div><div class="portal-opening"></div>
-      <div class="portal-energy"></div><div class="portal-glint"></div>
-    </div>
-    <div class="gateway-stars"></div><div class="gateway-streaks"></div>
-    <div class="gateway-title">
-      <span class="gateway-eyebrow">A NEW INTELLIGENCE FRONTIER</span>
-      <h1>Enter the <em>Agent Universe</em></h1>
-      <p>One Destination. Many Intelligences.</p>
-    </div>
-    <button class="gateway-skip" id="gateway-skip">Skip intro <span>↗</span></button>
-    <div class="gateway-timeline"><i></i></div>
+  <div id="gateway-intro" class="gateway-intro" aria-label="ORBITQ cinematic gateway intro" role="dialog" aria-modal="true">
+    <div class="gateway-space"></div><div class="gateway-stars"></div><div class="gateway-streaks"></div>
+    <div class="gateway-scene scene-awaken"><span class="gateway-kicker">A NEW INTELLIGENCE FRONTIER</span><div class="gateway-energy"></div></div>
+    <div class="gateway-scene scene-portal"><div class="dimensional-portal"><div class="portal-inner"></div><div class="portal-shimmer"></div></div><span class="portal-label">THE QUANTUM GATEWAY</span></div>
+    <div class="gateway-scene scene-cross"><div class="gateway-tunnel"></div><div class="gateway-cross-text">BEYOND THE THRESHOLD</div></div>
+    <div class="gateway-scene scene-universe"><div class="universe-core"><span>ORBITQ</span><small>THE AGENT UNIVERSE</small></div><div class="universe-world world-a">AUDIT &amp; AUTONOMY</div><div class="universe-world world-b">AGENT EVALUATORS</div><div class="universe-world world-c">SECURE</div><div class="universe-world world-d">SIMULATE</div><div class="universe-world world-e">OPERATE</div></div>
+    <div class="gateway-brand"><div class="gateway-logo">ORBITQ</div><p>One Destination. Many Intelligences.</p><span>ENTER THE AGENT UNIVERSE</span></div>
+    <div class="gateway-controls"><button id="gateway-skip">Skip intro <span>↗</span></button><button id="gateway-sound" aria-pressed="false">Sound off</button></div>
+    <div class="gateway-progress"><i></i></div>
   </div>
 
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -37,7 +29,7 @@
     <span class="brand-divider"></span><span class="brand-sub">The Agent Universe</span>
     <nav><a href="#agents" class="active">Agents</a><a href="#collections">Collections</a><a href="#about">About</a></nav>
     <a class="nav-cta" href="#agents">Explore universe <span>↗</span></a>
-    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
   </header>
 
   <main id="top">
@@ -45,20 +37,19 @@
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-dot"></span> THE AGENT UNIVERSE</div>
         <h1>A constellation of<br>purpose-built <span>AI agents.</span></h1>
-        <p>Discover independently built AI agents for engineering, operations, security, evaluation and more. Each one designed for a different challenge.</p><div class="hero-note"><span class="live-dot"></span> 13 independent products · Ready to explore</div>
+        <p>Discover independently built AI agents for engineering, operations, security, evaluation and more. Each one designed for a different challenge.</p>
         <div class="hero-actions"><a class="button primary" href="#agents">Explore agents <span>→</span></a><a class="button secondary" href="#about"><span class="play">▶</span> Discover ORBITQ</a></div>
         <div class="stats"><div><strong>13</strong><span>AI agents</span></div><div><strong>2</strong><span>Collections</span></div><div><strong>6+</strong><span>Capability domains</span></div></div>
       </div>
       <div class="hero-art" aria-label="Orbital illustration of independent agents">
         <div class="space-grid"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
-        <div class="planet-core"><div class="core-ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></div><div class="core-name">ORBITQ</div><small>AGENT UNIVERSE</small></div>
+        <div class="planet-core"><div class="core-ring">◉</div><div class="core-name">ORBITQ</div><small>AGENT UNIVERSE</small></div>
         <span class="node node-a"><i></i> Audit</span><span class="node node-b"><i></i> Build</span><span class="node node-c"><i></i> Secure</span><span class="node node-d"><i></i> Evaluate</span><span class="node node-e"><i></i> Operate</span><span class="node node-f"><i></i> Simulate</span><span class="node node-g"><i></i> Learn</span>
         <div class="planet-horizon"></div>
       </div>
     </section>
 
     <section class="catalog" id="agents">
-      <div class="catalog-intro"><div><span class="eyebrow">FIND YOUR INTELLIGENCE</span><h2>Explore the universe.</h2><p>Thirteen purpose-built agents. One destination to discover them all.</p></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search agents or capabilities…" aria-label="Search agents"><kbd>⌘ K</kbd></label></div>
       <div class="filter-row" id="collections">
         <button class="filter active" data-filter="all">All agents <b>13</b></button><button class="filter" data-filter="audit">Auditing & Autonomous <b>9</b></button><button class="filter" data-filter="evaluation">Agentic Evaluators <b>4</b></button><button class="filter" data-filter="security">◈ Security</button><button class="filter" data-filter="engineering">⌘ Engineering</button><button class="filter" data-filter="operations">◎ Operations</button><button class="filter" data-filter="evaluation">◇ Evaluation</button><button class="filter" data-filter="knowledge">▣ Knowledge</button>
       </div>

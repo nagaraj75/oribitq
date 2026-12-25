@@ -1,8 +1,20 @@
+// Cinematic gateway intro: first visit plays; repeat visits arrive directly at the preserved homepage.
+(()=>{
+ const overlay=document.getElementById('gateway-intro'); if(!overlay)return;
+ const skip=document.getElementById('gateway-skip'), sound=document.getElementById('gateway-sound');
+ const seenKey='orbitq-gateway-seen-v1'; let audioCtx=null,osc=null,gain=null,soundOn=false,finished=false;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function finish(){if(finished)return;finished=true;overlay.classList.add('is-exiting');try{localStorage.setItem(seenKey,'1')}catch(e){} if(osc){try{osc.stop()}catch(e){}osc=null}setTimeout(()=>overlay.classList.add('is-done'),950)}
+ function toggleSound(){soundOn=!soundOn;sound.textContent=soundOn?'Sound on':'Sound off';sound.setAttribute('aria-pressed',String(soundOn));if(soundOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=58;gain.gain.value=.025;osc.connect(gain);gain.connect(audioCtx.destination);osc.start()}catch(e){soundOn=false;sound.textContent='Sound unavailable'}}else if(osc){osc.stop();osc=null}}
+ skip.addEventListener('click',finish);sound.addEventListener('click',toggleSound);
+ try{if(localStorage.getItem(seenKey)||reduce){overlay.classList.add('is-done');return}}catch(e){}
+ window.setTimeout(finish,9000);
+})();
 const agents = [
  {name:'ValuePilot',url:'https://valuepilot-nine.vercel.app/',group:'audit',tags:['Audit','Value','Governance'],domains:['audit','operations'],icon:'↗',color:'#63e0c5',desc:'Multi-agent business value auditing with evidence, challenge and verdicts.'},
  {name:'VEYRAxis',url:'https://veyraxis.vercel.app/',group:'audit',tags:['Autonomy','Workflow','Control'],domains:['operations'],icon:'V',color:'#b49bff',desc:'An autonomous AI operator for workflow execution within defined rules.'},
- {name:'TaskFlow',url:'https://taskflow-one-eosin.vercel.app/',group:'audit',tags:['Tasks','Planning','Execution'],domains:['engineering','operations'],icon:'⇢',color:'#64caff',desc:'Agent-led task flow to organize work, coordinate steps and move goals toward completion.'},
- {name:'AutoEval AI',url:'https://autoevalai.vercel.app/',group:'audit',tags:['Evaluate','Improve','Adapt'],domains:['evaluation','knowledge'],icon:'∞',color:'#a4a0ff',desc:'An agentic evaluation experience focused on assessing outcomes and enabling continuous improvement.'},
+ {name:'Taskflow One',url:'https://taskflow-one-eosin.vercel.app/',group:'audit',tags:['Tasks','Planning','Execution'],domains:['engineering','operations'],icon:'⇢',color:'#64caff',desc:'Agent-led task flow to organize work, coordinate steps and move goals toward completion.'},
+ {name:'AutoEvalAI',url:'https://autoevalai.vercel.app/',group:'audit',tags:['Evaluate','Improve','Adapt'],domains:['evaluation','knowledge'],icon:'∞',color:'#a4a0ff',desc:'An agentic evaluation experience focused on assessing outcomes and enabling continuous improvement.'},
  {name:'SandboxGuard AI',url:'https://sandboxgaurdai.vercel.app/',group:'audit',tags:['Security','Isolation','Policy'],domains:['security','engineering'],icon:'⬡',color:'#8ad7ff',desc:'A security and governance layer to isolate, scan and approve agent actions.'},
  {name:'TeamNexus AI',url:'https://teamnexusai.vercel.app/',group:'audit',tags:['Team','Governance','Scale'],domains:['operations','knowledge'],icon:'♧',color:'#b49bff',desc:'An enterprise agent control plane for shared, governed and measurable AI adoption.'},
  {name:'Incidenta AI',url:'https://incidentaai.vercel.app/',group:'audit',tags:['Incident','RCA','Resolve'],domains:['engineering','operations'],icon:'⌁',color:'#ffbd73',desc:'Autonomous incident investigation and resolution with root-cause analysis.'},
@@ -19,27 +31,4 @@ const auditGrid=document.querySelector('#audit-grid'), evalGrid=document.querySe
 auditGrid.innerHTML=agents.filter(a=>a.group==='audit').map(card).join('');evalGrid.innerHTML=agents.filter(a=>a.group==='evaluation').map(card).join('');
 let active='all';function filterAgents(){const query=(document.querySelector('#search')?.value||'').toLowerCase();const visible=agents.filter(a=>(active==='all'||a.group===active||a.domains.includes(active))&&(`${a.name} ${a.desc} ${a.tags.join(' ')}`).toLowerCase().includes(query));auditGrid.innerHTML=visible.filter(a=>a.group==='audit').map(card).join('');evalGrid.innerHTML=visible.filter(a=>a.group==='evaluation').map(card).join('');document.querySelector('.section-heading:not(.evaluator-heading)').style.display=visible.some(a=>a.group==='audit')?'flex':'none';document.querySelector('.evaluator-heading').style.display=visible.some(a=>a.group==='evaluation')?'flex':'none';empty.style.display=visible.length?'none':'block';}
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===btn));filterAgents();}));document.querySelectorAll('[data-filter-link]').forEach(link=>link.addEventListener('click',()=>{active=link.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===active));filterAgents();}));
-document.querySelector('.menu-toggle').addEventListener('click',()=>{const nav=document.querySelector('.topbar nav');const open=nav.classList.toggle('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded',String(open));});
-document.querySelector('#search')?.addEventListener('input',filterAgents);
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('#search')?.focus();}});document.querySelector('#year').textContent=new Date().getFullYear();
-
-// Quantum Gateway intro: brief cinematic portal, hyperspace burst, then the original homepage.
-(() => {
-  const intro = document.getElementById('gateway-intro');
-  const skip = document.getElementById('gateway-skip');
-  if (!intro) return;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let visited = false;
-  try { visited = sessionStorage.getItem('orbitq-gateway-seen') === '1'; } catch (_) {}
-  const finish = () => {
-    if (!intro.isConnected || intro.classList.contains('gateway-flight')) return;
-    intro.classList.add('gateway-flight');
-    try { sessionStorage.setItem('orbitq-gateway-seen', '1'); } catch (_) {}
-    window.setTimeout(() => intro.classList.add('gateway-exit'), reduced ? 0 : 1250);
-    window.setTimeout(() => intro.remove(), reduced ? 50 : 2400);
-  };
-  if (visited || reduced) { intro.remove(); return; }
-  window.setTimeout(finish, 6900);
-  if (skip) skip.addEventListener('click', finish);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); });
-})();
+document.querySelector('.menu-toggle').addEventListener('click',()=>document.querySelector('.topbar nav').classList.toggle('open'));document.querySelector('#year').textContent=new Date().getFullYear();
