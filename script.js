@@ -1,13 +1,24 @@
-// ORBITQ Quantum Gateway — fail-safe intro controller. Homepage stays underneath.
+// ORBITQ 13-scene cinematic intro: safe completion, skip, user-triggered audio.
 (()=>{
- const overlay=document.getElementById('gateway-intro'); if(!overlay)return;
- const skip=document.getElementById('gateway-skip'), sound=document.getElementById('gateway-sound');
- let audioCtx=null,osc=null,gain=null,soundOn=false,finished=false,finishTimer=null;
- const DURATION=8600, EXIT=950;
- function stopSound(){if(osc){try{osc.stop()}catch(e){};osc=null} if(gain){try{gain.disconnect()}catch(e){};gain=null} if(audioCtx){try{audioCtx.close()}catch(e){};audioCtx=null}}
- function finish(){if(finished)return;finished=true;if(finishTimer)clearTimeout(finishTimer);stopSound();overlay.classList.add('is-exiting');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('intro-active');setTimeout(()=>{if(overlay&&overlay.parentNode)overlay.parentNode.removeChild(overlay)},EXIT)}
- function toggleSound(){if(finished)return;soundOn=!soundOn;sound.textContent=soundOn?'♫ Sound on':'♫ Sound off';sound.setAttribute('aria-pressed',String(soundOn));if(soundOn){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(58,audioCtx.currentTime);gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.35);osc.connect(gain);gain.connect(audioCtx.destination);osc.start()}catch(e){soundOn=false;sound.textContent='Sound unavailable';sound.setAttribute('aria-pressed','false')}}else stopSound()}
- if(skip)skip.addEventListener('click',finish);if(sound)sound.addEventListener('click',toggleSound);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!finished)finish()});finishTimer=setTimeout(finish,DURATION);window.addEventListener('error',()=>setTimeout(finish,1200),{once:true});if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(finish,1400);
+ const root=document.getElementById('gateway-intro'); if(!root)return;
+ const img=root.querySelector('#gateway-scene-image'),caption=root.querySelector('.gateway-scene-caption');
+ const progress=root.querySelector('.gateway-progress i'),skip=root.querySelector('#gateway-skip');
+ const sound=root.querySelector('#gateway-sound'),audio=root.querySelector('#gateway-intro-audio');
+ const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const durations=[850,700,650,650,650,650,650,650,650,650,650,650,1000];
+ const captions=['THE QUANTUM GATEWAY','THE THRESHOLD OPENS','ENERGY IGNITION','ENTER THE PORTAL','HYPERSPACE TRANSIT','BEYOND THE THRESHOLD','THE INTELLIGENCE FRONTIER','A UNIVERSE OF MANY INTELLIGENCES','AUDITING & AUTONOMY','AGENTIC EVALUATORS','BUILD • SECURE • OPERATE','SIMULATE • LEARN • EVALUATE','ORBITQ — ONE DESTINATION. MANY INTELLIGENCES.'];
+ let ended=false, soundEnabled=false, timer=null, sceneIndex=0;
+ const total=durations.reduce((a,b)=>a+b,0);
+ function stopAudio(){try{audio.pause();audio.currentTime=0}catch(e){}}
+ function finish(){if(ended)return;ended=true;clearTimeout(timer);stopAudio();root.classList.add('is-exiting');root.setAttribute('aria-hidden','true');document.body.classList.remove('intro-active');setTimeout(()=>{root.remove()},850)}
+ function soundToggle(){soundEnabled=!soundEnabled;sound.setAttribute('aria-pressed',String(soundEnabled));sound.textContent=soundEnabled?'♫ Sound on':'♫ Sound off';if(soundEnabled){audio.volume=.7;audio.currentTime=0;audio.play().catch(()=>{soundEnabled=false;sound.textContent='♫ Sound unavailable';sound.setAttribute('aria-pressed','false')})}else stopAudio()}
+ function showScene(n){if(ended)return;sceneIndex=n;img.classList.remove('scene-visible');const next='intro-scenes/scene'+String(n+1).padStart(2,'0')+'.webp';img.onload=()=>{img.classList.add('scene-visible')};img.onerror=()=>{caption.textContent='WELCOME TO ORBITQ';setTimeout(finish,900)};img.src=next;if(img.complete&&img.naturalWidth)img.classList.add('scene-visible');caption.textContent=captions[n]||'';progress.style.width=(durations.slice(0,n).reduce((a,b)=>a+b,0)/total*100)+'%';timer=setTimeout(()=>{if(n===12){progress.style.width='100%';setTimeout(finish,500)}else showScene(n+1)},durations[n])}
+ skip.addEventListener('click',finish);sound.addEventListener('click',soundToggle);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ended)finish()});
+ // Watchdog: always uncover homepage if intro JS/assets fail.
+ timer=setTimeout(finish,14500);
+ if(prefersReduced){caption.textContent='WELCOME TO ORBITQ';setTimeout(finish,1300);return}
+ for(let n=2;n<=13;n++){const preload=new Image();preload.src='intro-scenes/scene'+String(n).padStart(2,'0')+'.webp'}
+ showScene(0);
 })();
 const agents = [
  {name:'ValuePilot',url:'https://valuepilot-nine.vercel.app/',group:'audit',tags:['Audit','Value','Governance'],domains:['audit','operations'],icon:'↗',color:'#63e0c5',desc:'Multi-agent business value auditing with evidence, challenge and verdicts.'},

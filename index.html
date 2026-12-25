@@ -13,13 +13,14 @@
 </head>
 <body>
   <div id="gateway-intro" class="gateway-intro" aria-label="ORBITQ cinematic gateway intro" role="dialog" aria-modal="true">
-    <div class="gateway-space"></div><div class="gateway-stars"></div><div class="gateway-streaks"></div>
-    <div class="gateway-scene scene-awaken"><span class="gateway-kicker">A NEW INTELLIGENCE FRONTIER</span><div class="gateway-energy"></div></div>
-    <div class="gateway-scene scene-portal"><div class="dimensional-portal"><div class="portal-inner"></div><div class="portal-shimmer"></div></div><span class="portal-label">THE QUANTUM GATEWAY</span></div>
-    <div class="gateway-scene scene-cross"><div class="gateway-tunnel"></div><div class="gateway-cross-text">BEYOND THE THRESHOLD</div></div>
-    <div class="gateway-scene scene-universe"><div class="universe-core"><span>ORBITQ</span><small>THE AGENT UNIVERSE</small></div><div class="universe-world world-a">AUDIT &amp; AUTONOMY</div><div class="universe-world world-b">AGENT EVALUATORS</div><div class="universe-world world-c">SECURE</div><div class="universe-world world-d">SIMULATE</div><div class="universe-world world-e">OPERATE</div></div>
-    <div class="gateway-brand"><div class="gateway-logo">ORBITQ</div><p>One Destination. Many Intelligences.</p><span>ENTER THE AGENT UNIVERSE</span></div>
-    <div class="gateway-controls"><button id="gateway-skip">Skip intro <span>↗</span></button><button id="gateway-sound" aria-pressed="false">Sound off</button></div>
+    <div class="gateway-scene-frame">
+      <img id="gateway-scene-image" class="gateway-scene-image" src="intro-scenes/scene01.webp" alt="" />
+      <div class="gateway-scene-vignette"></div>
+      <div class="gateway-scene-caption" aria-live="polite">THE QUANTUM GATEWAY</div>
+      <div class="gateway-brand"><div class="gateway-logo">ORBITQ</div><p>One Destination. Many Intelligences.</p><span>ENTER THE AGENT UNIVERSE</span></div>
+    </div>
+    <audio id="gateway-intro-audio" preload="auto" src="intro-scenes/intro-cinematic-audio.wav"></audio>
+    <div class="gateway-controls"><button id="gateway-skip" type="button">Skip intro <span>↗</span></button><button id="gateway-sound" type="button" aria-pressed="false">♫ Sound off</button></div>
     <div class="gateway-progress"><i></i></div>
   </div>
 
