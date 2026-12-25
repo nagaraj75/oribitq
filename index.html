@@ -11,10 +11,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <div id="gateway-intro" class="gateway-intro" aria-label="ORBITQ cinematic gateway intro" role="dialog" aria-modal="true">
-    <canvas id="gateway-canvas" aria-hidden="true"></canvas>
+    <div id="gateway-3d-mount" aria-hidden="true"></div>
     <div class="gateway-worlds-reveal" aria-hidden="true">
       <span class="gw-world gw-w1">Audit</span>
       <span class="gw-world gw-w2">Build</span>
@@ -53,19 +61,65 @@
         <div class="hero-actions"><a class="button primary" href="#agents">Explore agents <span>→</span></a><a class="button secondary" href="#about"><span class="play">▶</span> Discover ORBITQ</a></div>
         <div class="stats"><div><strong>13</strong><span>AI Agents</span></div><div><strong>2</strong><span>Collections</span></div><div><strong>6+</strong><span>Capability Domains</span></div><div class="production-stat"><strong>✧</strong><span>Production Ready<br>Deployed &amp; Accessible</span></div></div>
       </div>
-      <div class="hero-art" aria-label="Live holographic ORBITQ Agent Universe gateway">
-        <canvas id="hero-universe-canvas" aria-hidden="true"></canvas>
-        <div class="hero-center-label" aria-hidden="true">
-          <div class="core-name">ORBITQ</div>
-          <small>AGENT UNIVERSE</small>
-        </div>
-        <span class="node node-a"><i></i><em>Audit</em></span>
-        <span class="node node-b"><i></i><em>Build</em></span>
-        <span class="node node-c"><i></i><em>Secure</em></span>
-        <span class="node node-d"><i></i><em>Evaluate</em></span>
-        <span class="node node-e"><i></i><em>Operate</em></span>
-        <span class="node node-f"><i></i><em>Simulate</em></span>
-        <span class="node node-g"><i></i><em>Learn</em></span>
+      <div class="hero-art hero-art-3d" aria-label="Interactive 3D holographic ORBITQ Agent Universe command center">
+        <div id="hero-3d-mount" aria-hidden="true"></div>
+
+        <!-- Subtle Holographic Command-Center Panels (adapted from screendesign.jpeg) -->
+        <aside class="holo-panel holo-routing" aria-label="Agent routing overview">
+          <div class="holo-panel-head"><span>AGENT ROUTING</span><i class="holo-dot"></i></div>
+          <div class="holo-flow">
+            <span class="hf-node">Query</span>
+            <span class="hf-arrow">→</span>
+            <span class="hf-node hf-accent">Router</span>
+            <span class="hf-arrow">→</span>
+            <div class="hf-stack">
+              <span class="hf-chip hf-blue">Auditing <b>9</b></span>
+              <span class="hf-chip hf-violet">Evaluators <b>4</b></span>
+            </div>
+            <span class="hf-arrow">→</span>
+            <span class="hf-node">Action</span>
+          </div>
+        </aside>
+
+        <aside class="holo-panel holo-reqflow" aria-label="Request flow steps">
+          <div class="holo-panel-head"><span>REQUEST FLOW</span><i class="holo-dot"></i></div>
+          <ol class="hrf-list">
+            <li><b>1</b> Validate</li>
+            <li><b>2</b> Analyze Intent</li>
+            <li><b>3</b> Select Agent</li>
+            <li><b>4</b> Execute</li>
+            <li><b>5</b> Stream Result</li>
+          </ol>
+        </aside>
+
+        <aside class="holo-panel holo-telemetry" aria-label="Universe telemetry">
+          <div class="holo-panel-head"><span>HEALTH MONITORING</span><i class="holo-dot"></i></div>
+          <svg class="holo-sparkline" viewBox="0 0 180 26" aria-hidden="true">
+            <defs>
+              <linearGradient id="holoLineA" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4bd7ff"/>
+                <stop offset="55%" stop-color="#ffb45c"/>
+                <stop offset="100%" stop-color="#9a75ff"/>
+              </linearGradient>
+            </defs>
+            <path d="M2 20 L28 14 L54 18 L82 8 L110 13 L138 6 L160 11 L178 4" fill="none" stroke="url(#holoLineA)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 23 L34 19 L66 21 L96 14 L128 17 L156 12 L178 8" fill="none" stroke="rgba(120,190,255,0.4)" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          <div class="holo-metrics">
+            <div><strong>13</strong><span>AGENTS</span></div>
+            <div><strong>2</strong><span>GROUPS</span></div>
+            <div><strong>6+</strong><span>DOMAINS</span></div>
+            <div class="hm-ready"><strong>●</strong><span>READY</span></div>
+          </div>
+        </aside>
+
+        <span class="node node-focal node-a"><em>Audit</em></span>
+        <span class="node node-focal node-b"><em>Build</em></span>
+        <span class="node node-focal node-c"><em>Secure</em></span>
+        <span class="node node-d"><em>Evaluate</em></span>
+        <span class="node node-e"><em>Operate</em></span>
+        <span class="node node-f"><em>Simulate</em></span>
+        <span class="node node-g"><em>Learn</em></span>
       </div>
     </section>
 
@@ -84,5 +138,6 @@
   </main>
   <footer><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></span><span>ORBITQ</span></a><span>Independent intelligence. Purpose-built products.</span><span>© <span id="year"></span> ORBITQ</span></footer>
   <script src="script.js"></script>
+  <script type="module" src="orbitq-3d.js"></script>
 </body>
 </html>
