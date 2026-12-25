@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b16" />
+  <meta name="description" content="ORBITQ — discover a constellation of purpose-built, independently developed AI agents." />
+  <title>ORBITQ — The Agent Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ORBITQ home"><span class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></span><span>ORBITQ</span></a>
+    <span class="brand-divider"></span><span class="brand-sub">The Agent Universe</span>
+    <nav><a href="#agents" class="active">Agents</a><a href="#collections">Collections</a><a href="#about">About</a></nav>
+    <a class="nav-cta" href="#agents">Explore universe <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> THE AGENT UNIVERSE</div>
+        <h1>A constellation of<br>purpose-built <span>AI agents.</span></h1>
+        <p>Discover independently built AI agents for engineering, operations, security, evaluation and more. Each one designed for a different challenge.</p><div class="hero-note"><span class="live-dot"></span> 13 independent products · Ready to explore</div>
+        <div class="hero-actions"><a class="button primary" href="#agents">Explore agents <span>→</span></a><a class="button secondary" href="#about"><span class="play">▶</span> Discover ORBITQ</a></div>
+        <div class="stats"><div><strong>13</strong><span>AI agents</span></div><div><strong>2</strong><span>Collections</span></div><div><strong>6+</strong><span>Capability domains</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Orbital illustration of independent agents">
+        <div class="space-grid"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="planet-core"><div class="core-ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></div><div class="core-name">ORBITQ</div><small>AGENT UNIVERSE</small></div>
+        <span class="node node-a"><i></i> Audit</span><span class="node node-b"><i></i> Build</span><span class="node node-c"><i></i> Secure</span><span class="node node-d"><i></i> Evaluate</span><span class="node node-e"><i></i> Operate</span><span class="node node-f"><i></i> Simulate</span><span class="node node-g"><i></i> Learn</span>
+        <div class="planet-horizon"></div>
+      </div>
+    </section>
+
+    <section class="catalog" id="agents">
+      <div class="catalog-intro"><div><span class="eyebrow">FIND YOUR INTELLIGENCE</span><h2>Explore the universe.</h2><p>Thirteen purpose-built agents. One destination to discover them all.</p></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search agents or capabilities…" aria-label="Search agents"><kbd>⌘ K</kbd></label></div>
+      <div class="filter-row" id="collections">
+        <button class="filter active" data-filter="all">All agents <b>13</b></button><button class="filter" data-filter="audit">Auditing & Autonomous <b>9</b></button><button class="filter" data-filter="evaluation">Agentic Evaluators <b>4</b></button><button class="filter" data-filter="security">◈ Security</button><button class="filter" data-filter="engineering">⌘ Engineering</button><button class="filter" data-filter="operations">◎ Operations</button><button class="filter" data-filter="evaluation">◇ Evaluation</button><button class="filter" data-filter="knowledge">▣ Knowledge</button>
+      </div>
+      <div class="section-heading"><div><span class="section-line blue"></span><h2>Auditing & Autonomous Intelligence <em>(9)</em></h2><p>Agents for governance, security, operations, reliability and engineering intelligence.</p></div><a href="#agents" data-filter-link="audit">View collection <span>→</span></a></div>
+      <div class="agent-grid" id="audit-grid"></div>
+      <div class="section-heading evaluator-heading"><div><span class="section-line violet"></span><h2>Agentic AI Evaluators <em>(4)</em></h2><p>Intelligent assessment agents for interviews, coding, skills and profile evaluation.</p></div><a href="#agents" data-filter-link="evaluation">View collection <span>→</span></a></div>
+      <div class="agent-grid evaluator-grid" id="evaluation-grid"></div>
+      <div class="empty-state" id="empty-state">No agents match that search. Try another name or capability.</div>
+    </section>
+
+    <section class="about-band" id="about"><div class="about-icon">✧</div><div class="about-points"><div><b>Purpose-built</b><span>Created to solve real-world challenges</span></div><div><b>Independent</b><span>Every agent is its own product</span></div><div><b>Explore freely</b><span>Find the right intelligence for your task</span></div></div><div class="closing"><h2>One destination.<br><span>Many intelligences.</span></h2><p>Welcome to the ORBITQ Agent Universe.</p></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></span><span>ORBITQ</span></a><span>Independent intelligence. Purpose-built products.</span><span>© <span id="year"></span> ORBITQ</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
