@@ -77,3 +77,101 @@
 #gateway-intro #gateway-sound{border-color:rgba(115,195,255,.6)!important;background:rgba(14,31,62,.78)!important}
 #gateway-intro #gateway-sound[aria-pressed="true"]{color:#a8f4ff!important;border-color:#66dfff!important}
 @media(max-width:600px){#gateway-intro .gateway-controls{top:12px!important;right:12px!important;left:auto!important;bottom:auto!important;justify-content:flex-end!important;gap:7px!important}#gateway-intro .gateway-controls button{padding:9px 12px!important;font-size:11px!important}}
+
+/* ==========================================================================
+   5-Scene Dimensional Portal Intro (13 assets, muted default, always shown)
+   ========================================================================== */
+body.intro-active{overflow:hidden}
+#gateway-intro{background:#02040b;transition:opacity .95s cubic-bezier(.22,.61,.36,1),transform .95s cubic-bezier(.22,.61,.36,1)}
+#gateway-intro.is-exiting{opacity:0;transform:scale(1.03);pointer-events:none}
+#gateway-intro .gateway-scene-image{transition:opacity .95s cubic-bezier(.2,.65,.25,1),transform 4.2s cubic-bezier(.16,.7,.2,1),filter .8s ease}
+#gateway-intro .gateway-scene-image.scene-visible{opacity:1;transform:scale(1.06) translate3d(0,0,0)}
+#gateway-intro[data-phase="awaken"] .gateway-scene-image.scene-visible{transform:scale(1.03);filter:contrast(1.1) brightness(.88)}
+#gateway-intro[data-phase="open"] .gateway-scene-image.scene-visible{transform:scale(1.09);filter:contrast(1.08) brightness(1.05)}
+#gateway-intro[data-phase="hyperspace"] .gateway-scene-image.scene-visible{transform:scale(1.22);filter:contrast(1.14) saturate(1.25) brightness(1.08)}
+#gateway-intro[data-phase="universe"] .gateway-scene-image.scene-visible{transform:scale(1.06);filter:saturate(1.12) brightness(1)}
+#gateway-intro[data-phase="arrival"] .gateway-scene-image.scene-visible{transform:scale(1.01);filter:brightness(.92)}
+
+/* Scene 1 spark pulse */
+.gateway-spark{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%) scale(.4);opacity:0;background:radial-gradient(circle,#fff 0,#80eaff 28%,#4b6cff 62%,transparent 75%);box-shadow:0 0 38px 14px rgba(100,210,255,.75),0 0 110px 42px rgba(120,85,255,.45);transition:opacity .6s ease}
+.gateway-spark.is-active{opacity:1;animation:gatewaySparkPulse 1.3s ease-out infinite}
+@keyframes gatewaySparkPulse{0%{transform:translate(-50%,-50%) scale(.4);opacity:.95}70%{transform:translate(-50%,-50%) scale(5.2);opacity:.28}100%{transform:translate(-50%,-50%) scale(7.5);opacity:0}}
+
+/* Brand reveal driven by JS in Scene 4–5 (override legacy keyframe animation) */
+#gateway-intro .gateway-brand{animation:none!important;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .85s ease,transform .95s cubic-bezier(.22,.61,.36,1);bottom:clamp(40px,10vh,92px);left:0;right:0;z-index:6;pointer-events:none}
+#gateway-intro .gateway-brand.is-revealed{opacity:1;transform:translateY(0) scale(1)}
+
+/* Sequential 7 category worlds reveal during Scene 4 */
+.gateway-worlds-reveal{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.gateway-worlds-reveal.is-active{opacity:1}
+.gw-world{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:rgba(9,16,38,.72);backdrop-filter:blur(10px);border:1px solid rgba(105,175,255,.45);box-shadow:0 0 22px rgba(72,140,255,.28),inset 0 1px rgba(255,255,255,.12);color:#e6f0ff;font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(14px) scale(.86);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.gw-world:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.gw-world.is-lit{opacity:1;transform:translateY(0) scale(1)}
+.gw-w1{left:14%;top:28%;color:#68d8ff}
+.gw-w2{left:28%;top:16%;color:#8ea6ff}
+.gw-w3{right:14%;top:24%;color:#b48aff}
+.gw-w4{left:50%;top:13%;transform:translate(-50%,14px) scale(.86);color:#75f0ff}
+.gw-w4.is-lit{transform:translate(-50%,0) scale(1)}
+.gw-w5{right:9%;top:48%;color:#6ac4ff}
+.gw-w6{right:18%;bottom:27%;color:#c28bff}
+.gw-w7{left:17%;bottom:28%;color:#6ce0d2}
+@media(max-width:700px){.gw-world{font-size:10px;padding:6px 10px}.gw-w1{left:5%;top:24%}.gw-w2{left:28%;top:15%}.gw-w3{right:5%;top:22%}.gw-w4{top:34%}.gw-w5{right:4%;top:50%}.gw-w6{right:8%;bottom:30%}.gw-w7{left:6%;bottom:31%}}
+
+/* ==========================================================================
+   Monumental Dimensional Gateway Hero (inspired by screendesign.jpeg)
+   ========================================================================== */
+.hero-art{height:430px;display:flex;align-items:center;justify-content:center;overflow:visible;perspective:900px}
+.hero-art:before{background:radial-gradient(ellipse at 50% 56%,rgba(45,108,255,.28),rgba(128,74,255,.16) 40%,transparent 68%);filter:blur(18px)}
+.holo-rays{position:absolute;left:50%;bottom:30px;width:360px;height:280px;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 100%,transparent 0deg,rgba(78,200,255,.16) 22deg,transparent 38deg,rgba(146,98,255,.2) 55deg,transparent 74deg);clip-path:polygon(10% 0,90% 0,68% 100%,32% 100%);filter:blur(6px);pointer-events:none;opacity:.85;animation:holoRayPulse 6s ease-in-out infinite}
+@keyframes holoRayPulse{0%,100%{opacity:.6;transform:translateX(-50%) scaleX(.96)}50%{opacity:.95;transform:translateX(-50%) scaleX(1.04)}}
+
+.hero-art .orbit{border-style:solid;border-width:1px}
+.hero-art .orbit-a{width:540px;height:165px;top:52%;border-color:rgba(82,190,255,.45);transform:translate(-50%,-50%) rotate(-16deg)}
+.hero-art .orbit-b{width:460px;height:245px;top:50%;border-color:rgba(164,114,255,.4);transform:translate(-50%,-50%) rotate(22deg)}
+.hero-art .orbit-c{width:610px;height:290px;top:51%;border-color:rgba(82,218,255,.26);transform:translate(-50%,-50%) rotate(-5deg)}
+
+/* Monumental vertical dimensional portal arch */
+.gateway-arch{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:225px;height:300px;border-radius:120px 120px 44px 44px;display:flex;align-items:center;justify-content:center;z-index:3;filter:drop-shadow(0 0 36px rgba(72,150,255,.48)) drop-shadow(0 0 70px rgba(145,86,255,.28));animation:gatewayArchFloat 7s ease-in-out infinite}
+.gateway-arch-outer{position:absolute;inset:0;border-radius:inherit;padding:3px;background:linear-gradient(160deg,#7eeaff 0%,#4f7cff 32%,#9c6bff 68%,#e67bff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;box-shadow:0 0 35px rgba(80,210,255,.45),inset 0 0 28px rgba(145,98,255,.35)}
+.gateway-arch-mid{position:absolute;inset:12px;border-radius:110px 110px 36px 36px;border:1.5px solid rgba(176,240,255,.65);box-shadow:0 0 24px rgba(105,215,255,.45),inset 0 0 32px rgba(76,120,255,.4)}
+.gateway-arch-core{position:absolute;inset:20px;border-radius:102px 102px 30px 30px;background:radial-gradient(ellipse at 50% 42%,rgba(220,250,255,.92) 0%,rgba(92,204,255,.68) 14%,rgba(86,92,255,.62) 34%,rgba(26,20,76,.92) 64%,#060a1b 100%);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 42px rgba(110,195,255,.55)}
+.gateway-arch-swirl{position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0deg,rgba(98,232,255,.42) 55deg,transparent 115deg,rgba(174,116,255,.45) 185deg,transparent 250deg,rgba(110,185,255,.38) 310deg,transparent 360deg);animation:portal-swirl 11s linear infinite;mix-blend-mode:screen}
+.gateway-arch-light{position:absolute;width:82px;height:140px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.85) 0%,rgba(105,220,255,.45) 42%,transparent 75%);filter:blur(8px);opacity:.75;animation:coreGlowPulse 4.5s ease-in-out infinite}
+.gateway-arch-core .core-name{position:relative;z-index:2;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.26em;color:#fff;text-shadow:0 0 18px rgba(130,225,255,.95),0 2px 10px rgba(4,8,22,.8)}
+.gateway-arch-core small{position:relative;z-index:2;font-size:9px;letter-spacing:.24em;color:#d6e9ff;text-shadow:0 0 10px rgba(70,150,255,.9)}
+@keyframes gatewayArchFloat{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 7px))}}
+@keyframes coreGlowPulse{0%,100%{opacity:.6;transform:scale(.95)}50%{opacity:.95;transform:scale(1.08)}}
+
+/* Holographic projector pedestal at the base (from screendesign.jpeg) */
+.portal-pedestal{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:280px;height:56px;pointer-events:none;z-index:2}
+.pedestal-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.pedestal-ring.ring-outer{width:280px;height:52px;background:radial-gradient(ellipse at center,rgba(20,40,92,.85) 0%,rgba(8,14,32,.92) 70%,transparent 100%);border:1.5px solid rgba(90,196,255,.65);box-shadow:0 0 32px rgba(68,162,255,.45),inset 0 0 22px rgba(136,92,255,.4)}
+.pedestal-ring.ring-inner{width:190px;height:34px;border:1.5px solid rgba(178,124,255,.78);box-shadow:0 0 24px rgba(120,210,255,.65)}
+.pedestal-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:108px;height:18px;border-radius:50%;background:radial-gradient(ellipse,#e8fbff 0%,#5fd5ff 36%,#7b5bff 72%,transparent 100%);box-shadow:0 0 34px rgba(96,220,255,.9)}
+
+/* 7 Floating Category World Orbs */
+.hero-art .node{z-index:4;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(10,18,40,.78);border:1px solid rgba(110,175,255,.38);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 18px rgba(72,140,255,.18)}
+.hero-art .node em{font-style:normal;font-size:12px;letter-spacing:.02em;color:#e6efff}
+.hero-art .node i{width:16px;height:16px;border-radius:50%;flex-shrink:0}
+.hero-art .node-a{left:8%;top:34%}
+.hero-art .node-a i{background:radial-gradient(circle at 32% 30%,#c8fbff,#3caeff 55%,#14408a);box-shadow:0 0 16px #4bc8ff}
+.hero-art .node-b{left:22%;top:11%}
+.hero-art .node-b i{background:radial-gradient(circle at 32% 30%,#ffe4b5,#ff9f43 58%,#7a3a10);box-shadow:0 0 16px #ffae55}
+.hero-art .node-c{right:9%;top:18%}
+.hero-art .node-c i{background:radial-gradient(circle at 32% 30%,#e2ccff,#9d6cff 58%,#3b1f8a);box-shadow:0 0 16px #a97aff}
+.hero-art .node-d{left:50%;top:1%;transform:translateX(-50%)}
+.hero-art .node-d i{background:radial-gradient(circle at 32% 30%,#d4f8ff,#46d6ff 58%,#13537d);box-shadow:0 0 16px #58deff}
+.hero-art .node-e{right:2%;top:49%}
+.hero-art .node-e i{background:radial-gradient(circle at 32% 30%,#d5e6ff,#5c8dff 58%,#1c3688);box-shadow:0 0 16px #6f9aff}
+.hero-art .node-f{right:11%;bottom:18%}
+.hero-art .node-f i{background:radial-gradient(circle at 32% 30%,#f2d4ff,#c86bff 58%,#551c85);box-shadow:0 0 16px #d27cff}
+.hero-art .node-g{left:12%;bottom:18%}
+.hero-art .node-g i{background:radial-gradient(circle at 32% 30%,#ccfff4,#4fe2c4 58%,#136358);box-shadow:0 0 16px #5cf0d2}
+
+/* Subtle arrival settle animation when intro finishes */
+body.portal-arrived .gateway-arch{animation:gatewayArchArrive .95s cubic-bezier(.16,.84,.24,1) both,gatewayArchFloat 7s ease-in-out .95s infinite}
+@keyframes gatewayArchArrive{from{transform:translate(-50%,-50%) scale(1.16);opacity:.65}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+@media(max-width:1150px){.hero-art{height:380px}.gateway-arch{width:195px;height:262px}.portal-pedestal{width:240px}.pedestal-ring.ring-outer{width:240px}}
+@media(max-width:760px){.hero-art{height:320px;margin-top:8px}.gateway-arch{width:162px;height:220px;top:45%}.gateway-arch-core .core-name{font-size:15px}.gateway-arch-core small{font-size:7.5px}.portal-pedestal{width:210px;bottom:14px}.pedestal-ring.ring-outer{width:210px;height:40px}.pedestal-ring.ring-inner{width:145px;height:26px}.hero-art .node{padding:5px 9px 5px 6px}.hero-art .node em{font-size:10px}.hero-art .node i{width:12px;height:12px}.hero-art .node-a{left:2%;top:34%}.hero-art .node-b{left:16%;top:9%}.hero-art .node-c{right:3%;top:17%}.hero-art .node-e{right:1%;top:49%}.hero-art .node-f{right:4%;bottom:18%}.hero-art .node-g{left:4%;bottom:18%}}
+@media(prefers-reduced-motion:reduce){.gateway-arch,.gateway-arch-swirl,.gateway-arch-light,.holo-rays,.gateway-spark{animation:none!important}.gw-world{transition:none!important}}
