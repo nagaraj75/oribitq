@@ -231,8 +231,8 @@
     return n;
   }
 
-  /* ---------- sound, synthesized ---------- */
-  let ac, out, muted = false;
+  /* ---------- sound, synthesized (starts muted on auto-play; click enables) ---------- */
+  let ac, out, muted = true;
   function tone(at, f, dur, vol, type = 'sine', to) {
     if (!ac || !out) return;
     const o = ac.createOscillator(), v = ac.createGain(), s = ac.currentTime + at;
@@ -272,15 +272,14 @@
   }
 
   /* ---------- controls & clean handoff to existing ORBITQ Homepage ---------- */
-  let mode = 'gate', t0 = 0, dive0 = 0, shown = -1, exiting = false, rafId = null;
-  const show = (id, on) => $(id).classList.toggle('off', !on);
+  let mode = 'play', t0 = 0, dive0 = 0, shown = -1, exiting = false, rafId = null;
+  const show = (id, on) => { const el = $(id); if (el) el.classList.toggle('off', !on); };
   function setMode(m) {
     mode = m;
-    show('os-gate', m === 'gate');
     show('os-final', m === 'end');
     show('os-cap', false);
     show('os-skip', m === 'play');
-    show('os-sound', m !== 'gate');
+    show('os-sound', true);
   }
   const now = () => performance.now() / 1000;
 
@@ -297,18 +296,6 @@
     setTimeout(() => root.remove(), 800);
   }
 
-  const play = e => {
-    if (e && e.type === 'touchend') e.preventDefault();
-    if (mode !== 'gate' && mode !== 'end') return;
-    t0 = now();
-    shown = -1;
-    setMode('play');
-    if (still.matches) t0 -= DONE + 2;
-    else { try { score(); } catch (err) { ac = null; } }
-  };
-
-  $('os-begin').addEventListener('click', play);
-  $('os-begin').addEventListener('touchend', play, { passive: false });
   $('os-skip').addEventListener('click', () => {
     if (ac) { try { ac.close(); } catch (e) {} ac = null; }
     exitToHomepage();
@@ -322,14 +309,26 @@
     if (still.matches) { exitToHomepage(); return; }
     dive0 = now();
     setMode('dive');
-    if (ac) tone(0, 80, 2.0, 0.6, 'sine', 600);
+    if (ac && !muted) tone(0, 80, 2.0, 0.6, 'sine', 600);
   };
-  $('os-sound').onclick = e => {
+  const toggleSound = e => {
+    if (e && e.type === 'touchend') e.preventDefault();
     muted = !muted;
-    if (out) out.gain.value = muted ? 0 : 0.8;
-    e.target.textContent = muted ? 'Sound off' : 'Sound on';
-    e.target.setAttribute('aria-pressed', String(!muted));
+    const btn = $('os-sound');
+    if (!muted) {
+      if (!ac) { try { score(); } catch (err) { ac = null; } }
+      else if (ac.state === 'suspended' && typeof ac.resume === 'function') ac.resume().catch(() => {});
+      if (out) out.gain.value = 0.8;
+    } else if (out) {
+      out.gain.value = 0;
+    }
+    if (btn) {
+      btn.textContent = muted ? 'Sound off' : 'Sound on';
+      btn.setAttribute('aria-pressed', String(!muted));
+    }
   };
+  $('os-sound').addEventListener('click', toggleSound);
+  $('os-sound').addEventListener('touchend', toggleSound, { passive: false });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !exiting) exitToHomepage();
   });
@@ -337,7 +336,7 @@
   function frame() {
     if (exiting) return;
     const real = now();
-    const t = mode === 'gate' ? 0 : real - t0;
+    const t = real - t0;
     let dive = 0, fl = 0;
 
     if (mode === 'dive') {
@@ -375,10 +374,12 @@
   document.documentElement.classList.add('intro-active');
   document.body.classList.add('intro-active');
   if (!gl) {
-    $('os-gate').querySelector('p').textContent = 'This browser cannot show the 3D film.';
-    $('os-begin').textContent = 'Enter site';
-    $('os-begin').onclick = exitToHomepage;
+    exitToHomepage();
     return;
   }
+  // Auto-start immediately (muted by default; user can unmute with Sound off toggle).
+  t0 = now();
+  if (still.matches) t0 -= DONE + 2;
+  setMode('play');
   frame();
 })();
