@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%23070b16'/%3E%3Ccircle cx='24' cy='24' r='11' stroke='%2365cfff' stroke-width='2.5'/%3E%3Cellipse cx='24' cy='24' rx='19' ry='7' transform='rotate(-28 24 24)' stroke='%239a75ff' stroke-width='2'/%3E%3Ccircle cx='33' cy='15' r='3.5' fill='%23a18bff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;500&family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <script type="importmap">
     {
@@ -21,15 +21,29 @@
   </script>
 </head>
 <body>
-  <div id="gateway-intro" class="gateway-intro gateway-intro-apple" aria-label="ORBITQ introduction" role="dialog" aria-modal="true">
-    <div id="gateway-3d-mount" aria-hidden="true"></div>
-    <div class="gateway-brand gateway-brand-apple">
-      <div class="gateway-logo">ORBITQ</div>
-      <p>One Destination. Many Intelligences.</p>
+  <div id="onespark-intro" role="dialog" aria-modal="true" aria-label="Agent Universe cinematic introduction">
+    <canvas id="os-cv" role="img" aria-label="A single spark of light becomes machines, automation, generative AI, agents, a network and finally a galaxy"></canvas>
+    <div id="os-flash" aria-hidden="true"></div>
+    <div class="os-layer" id="os-gate">
+      <h1>Agent Universe</h1>
+      <p>It begins with one spark.</p>
+      <button id="os-begin" type="button">Begin</button>
     </div>
-    <audio id="gateway-intro-audio" preload="none" src="intro-scenes/intro-cinematic-audio.wav"></audio>
-    <div class="gateway-controls"><button id="gateway-sound" type="button" aria-pressed="false" aria-label="Unmute intro sound">♫ Sound off</button><button id="gateway-skip" type="button">Skip <span>→</span></button></div>
-    <div class="gateway-progress"><i></i></div>
+    <div class="os-layer off" id="os-cap" aria-live="polite">
+      <h2></h2>
+      <p></p>
+    </div>
+    <div class="os-layer off" id="os-final">
+      <div>
+        <p>Everything you saw was part of one</p>
+        <h1>Agent Universe</h1>
+      </div>
+      <button id="os-enter" type="button">Enter the universe</button>
+    </div>
+    <div id="os-bar">
+      <button id="os-sound" class="off" type="button" aria-pressed="true">Sound on</button>
+      <button id="os-skip" class="off" type="button">Skip</button>
+    </div>
   </div>
 
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -126,6 +140,7 @@
     <section class="about-band" id="about"><div class="about-icon">✧</div><div class="about-points"><div><b>Purpose-built</b><span>Created to solve real-world challenges</span></div><div><b>Independent</b><span>Every agent is its own product</span></div><div><b>Explore freely</b><span>Find the right intelligence for your task</span></div></div><div class="closing"><h2>One destination.<br><span>Many intelligences.</span></h2><p>Welcome to the ORBITQ Agent Universe.</p></div></section>
   </main>
   <footer><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></span><span>ORBITQ</span></a><span>Independent intelligence. Purpose-built products.</span><span>© <span id="year"></span> ORBITQ</span></footer>
+  <script src="intro-onespark.js"></script>
   <script src="script.js"></script>
   <script type="module" src="orbitq-3d.js"></script>
 </body>

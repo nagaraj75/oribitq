@@ -526,3 +526,26 @@ html.intro-active,body.intro-active{overflow:hidden!important}
 #gateway-intro.gateway-intro-apple .gateway-progress i{background:linear-gradient(90deg,rgba(220,240,255,.85),rgba(130,205,255,.9));box-shadow:none}
 
 @media(min-width:1580px){.about-band{margin:0 auto 36px}}
+
+/* ==========================================================================
+   Agent Universe: One Spark — Scoped Intro Overlay (zero leaks to Homepage)
+   ========================================================================== */
+#onespark-intro{--os-bg:#010106;--os-fg:#f6f3ff;--os-accent:#ffd9a0;--os-display:'Syncopate','Arial Black',sans-serif;--os-body:'Outfit',system-ui,sans-serif;position:fixed;inset:0;z-index:10050;background:var(--os-bg);color:var(--os-fg);font-family:var(--os-body);overflow:hidden;opacity:1;transition:opacity .75s ease}
+#onespark-intro.os-exiting{opacity:0;pointer-events:none}
+#onespark-intro #os-cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#onespark-intro #os-flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0%,#ffe2ac 25%,rgba(255,170,90,.35) 55%,transparent 80%)}
+#onespark-intro .os-layer{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none;transition:opacity .7s,visibility .7s}
+#onespark-intro .off{opacity:0;visibility:hidden}
+#onespark-intro h1,#onespark-intro h2{margin:0;font-family:var(--os-display);text-transform:uppercase;text-wrap:balance;text-shadow:0 0 18px #000,0 0 40px rgba(140,100,255,.7);color:var(--os-fg)}
+#onespark-intro h1{font-size:clamp(23px,5.6vw,80px);line-height:1.25;letter-spacing:.06em}
+#onespark-intro h2{font-size:clamp(18px,2.8vw,36px);line-height:1.3;letter-spacing:.3em}
+#onespark-intro p{margin:0;font-weight:300;font-size:clamp(15px,1.7vw,20px);letter-spacing:.08em;text-shadow:0 0 10px #000,0 0 4px #000;color:var(--os-fg)}
+#onespark-intro #os-gate{justify-content:flex-end;padding-bottom:14vh}
+#onespark-intro #os-cap{justify-content:flex-end;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+#onespark-intro #os-final{justify-content:space-between;padding-top:9vh;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#onespark-intro #os-final>div{display:flex;flex-direction:column;gap:14px}
+#onespark-intro button{pointer-events:auto;touch-action:manipulation;font:500 15px var(--os-body);letter-spacing:.08em;color:var(--os-fg);background:rgba(6,5,20,.55);border:1px solid rgba(255,217,160,.65);border-radius:40px;min-height:46px;padding:0 30px;cursor:pointer;transition:background .2s ease}
+#onespark-intro button:hover{background:rgba(90,60,30,.6)}
+#onespark-intro button:focus-visible{outline:3px solid var(--os-accent);outline-offset:3px}
+#onespark-intro #os-bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));pointer-events:none;z-index:6}
+#onespark-intro #os-bar button{min-height:40px;padding:0 18px;font-size:13px}

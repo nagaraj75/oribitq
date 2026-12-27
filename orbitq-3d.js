@@ -724,13 +724,5 @@ function initHero3D() {
   return true;
 }
 
-const introOk = initIntro3D();
-if (!introOk) {
-  const root = document.getElementById('gateway-intro');
-  if (root) {
-    document.documentElement.classList.remove('intro-active');
-    document.body.classList.remove('intro-active');
-    root.remove();
-  }
-}
+// Homepage 3D holographic pedestal hero only (Intro is owned by intro-onespark.js).
 initHero3D();
