@@ -154,5 +154,53 @@ window.ORBITQ_AGENTS = [
     desc: 'Universal profile evaluation with structured and actionable insights.',
     details: 'ProfileX AI performs structured evaluations across diverse professional and technical profiles. It synthesizes key signals into clear, actionable insights that make reviewing, comparing, and improving profiles faster and more consistent.',
     activity: ['Parsing profile signals…', 'Synthesizing insights…', 'Structuring report…']
+  },
+  {
+    name: 'AxiomGuard AI',
+    url: 'https://axiomguard-ai.vercel.app/#flow',
+    group: 'audit',
+    tags: ['Guardrails', 'Validation', 'Policy'],
+    domains: ['security', 'engineering'],
+    icon: '⛨',
+    color: '#5ce8ff',
+    desc: 'Deterministic AI validation middleware and policy guardrails for safe execution.',
+    details: 'AxiomGuard AI sits between probabilistic AI outputs and production workflows to enforce deterministic policy checks. It validates intent and output structure through clear decision flows—allowing, flagging, or blocking actions before risk reaches live systems.',
+    activity: ['Validating guardrails…', 'Checking flow rules…', 'Enforcing policy gate…']
+  },
+  {
+    name: 'Localex AI',
+    url: 'https://localex-ai.vercel.app',
+    group: 'audit',
+    tags: ['Intelligence', 'Context', 'Automation'],
+    domains: ['knowledge', 'operations'],
+    icon: '◈',
+    color: '#63e0c5',
+    desc: 'Purpose-built AI agent experience for contextual workflows and assistance.',
+    details: 'Localex AI is part of the ORBITQ Agent Universe, designed to support focused contextual workflows and rapid decision-making. Explore its live workspace directly to test its capabilities and workflow integration.',
+    activity: ['Processing context…', 'Running local checks…', 'Syncing workflow…']
+  },
+  {
+    name: 'Vytrax AI',
+    url: 'https://vytraxai.vercel.app',
+    group: 'audit',
+    tags: ['Builder', 'Workspace', 'Operations'],
+    domains: ['engineering', 'operations'],
+    icon: '△',
+    color: '#ffbd73',
+    desc: 'AI-assisted workspace for building, operating, and scaling web experiences.',
+    details: 'Vytrax AI helps builders and lean teams move faster from idea to working application through AI-assisted workflows. It pairs creation tooling with practical operational focus so projects stay adaptable as they grow.',
+    activity: ['Building workspace…', 'Optimizing flow…', 'Checking deployment…']
+  },
+  {
+    name: 'Nexora AI',
+    url: 'https://nexora-ai-two-blue.vercel.app/',
+    group: 'audit',
+    tags: ['Autonomy', 'Workflow', 'Scale'],
+    domains: ['operations', 'knowledge'],
+    icon: '✦',
+    color: '#9c9bff',
+    desc: 'Independent AI agent powering intelligent orchestration and task workflows.',
+    details: 'Nexora AI expands the ORBITQ ecosystem with focused multi-step reasoning and workflow orchestration. Launch the live app to explore its interactive experience and domain capabilities.',
+    activity: ['Orchestrating nodes…', 'Evaluating paths…', 'Updating live state…']
   }
 ];

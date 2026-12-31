@@ -71,61 +71,49 @@
     </div>
     <div class="lab-control-row">
       <button class="lab-mini-btn" id="lab-reset-view" type="button">Reset view</button>
+      <div class="lab-sector-nav" id="lab-sector-nav" hidden>
+        <button class="lab-mini-btn" id="lab-sector-prev" type="button" aria-label="Previous lab sector">‹</button>
+        <span id="lab-sector-label">Sector 1 / 2</span>
+        <button class="lab-mini-btn" id="lab-sector-next" type="button" aria-label="Next lab sector">›</button>
+      </div>
       <span class="lab-hint">Click any screen to focus · ← / → to switch</span>
     </div>
   </div>
 
-  <!-- Upper-Middle Spotlight Screen (shows rich details on hover or click) -->
-  <section class="lab-spotlight" id="lab-spotlight" aria-live="polite" aria-label="Agent spotlight details">
-    <div class="ls-top">
-      <div class="ls-icon" id="ls-icon">↗</div>
-      <div class="ls-head">
-        <div class="ls-title-row">
-          <h2 id="ls-name">ValuePilot</h2>
-          <span class="ls-group" id="ls-group">Auditing &amp; Autonomous</span>
+  <!-- Top Drop-Down Holographic Curtain (all agent details retained) -->
+  <section class="lab-curtain" id="lab-spotlight" aria-live="polite" aria-label="Agent details curtain">
+    <div class="lc-inner">
+      <div class="ls-top">
+        <div class="ls-icon" id="ls-icon">↗</div>
+        <div class="ls-head">
+          <div class="ls-title-row">
+            <h1 id="ls-name">ValuePilot</h1>
+            <span class="ls-group" id="ls-group">Auditing &amp; Autonomous</span>
+            <span class="li-status lc-status"><i></i> Active</span>
+          </div>
+          <div class="ls-live-row">
+            <i class="li-live-dot"></i>
+            <span id="ls-activity">Auditing evidence…</span>
+          </div>
         </div>
-        <div class="ls-live-row">
-          <i class="li-live-dot"></i>
-          <span id="ls-activity">Auditing evidence…</span>
+        <div class="lc-controls">
+          <div class="li-nav">
+            <button id="li-prev" type="button" aria-label="Previous agent">‹</button>
+            <button id="li-next" type="button" aria-label="Next agent">›</button>
+          </div>
+          <a class="li-visit ls-visit" id="ls-visit" href="https://valuepilot-nine.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Agent ↗</a>
         </div>
       </div>
-      <a class="li-visit ls-visit" id="ls-visit" href="https://valuepilot-nine.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Agent ↗</a>
-    </div>
-    <p class="ls-details" id="ls-details">ValuePilot deploys a multi-agent auditing workflow to examine business value claims rigorously. It gathers supporting evidence, challenges assumptions from independent perspectives, and delivers structured governance verdicts so teams can make defensible decisions before committing resources.</p>
-    <div class="ls-bottom">
-      <div class="li-tags ls-tags" id="ls-tags"></div>
-      <div class="li-live-bar ls-bar"><i></i></div>
+      <p class="ls-details" id="ls-details">ValuePilot deploys a multi-agent auditing workflow to examine business value claims rigorously. It gathers supporting evidence, challenges assumptions from independent perspectives, and delivers structured governance verdicts so teams can make defensible decisions before committing resources.</p>
+      <div class="ls-bottom">
+        <div class="li-tags ls-tags" id="ls-tags"></div>
+        <div class="li-live-bar ls-bar"><i></i></div>
+      </div>
     </div>
   </section>
 
   <!-- Mobile Quick Station Strip -->
   <div class="lab-mobile-stations" id="lab-mobile-stations" aria-label="Quick select agent station"></div>
-
-  <!-- Compact Bottom-Right Quick Switcher (full details on mobile) -->
-  <aside class="lab-inspector" id="lab-inspector" aria-live="polite" aria-label="Selected agent quick controls">
-    <div class="li-top">
-      <div class="li-icon" id="li-icon">↗</div>
-      <div class="li-title-wrap">
-        <h1 id="li-name">ValuePilot</h1>
-        <span class="li-group" id="li-group">Auditing &amp; Autonomous</span>
-      </div>
-      <div class="li-nav">
-        <button id="li-prev" type="button" aria-label="Previous agent">‹</button>
-        <button id="li-next" type="button" aria-label="Next agent">›</button>
-      </div>
-    </div>
-    <p class="li-mobile-desc" id="li-desc">ValuePilot deploys a multi-agent auditing workflow to examine business value claims rigorously.</p>
-    <div class="li-live li-mobile-live" aria-label="Agent running status">
-      <div class="li-live-row"><i class="li-live-dot"></i><span id="li-activity">Auditing evidence…</span></div>
-      <div class="li-live-bar"><i></i></div>
-    </div>
-    <div class="li-tags li-mobile-tags" id="li-tags"></div>
-    <div class="li-footer">
-      <span class="li-status"><i></i> Active</span>
-      <a class="li-visit" id="li-visit" href="https://valuepilot-nine.vercel.app/" target="_blank"
-        rel="noopener noreferrer">Visit Agent ↗</a>
-    </div>
-  </aside>
 
   <!-- Accessible Centered List View Fallback / Toggle -->
   <section class="lab-list-view" id="lab-list-view" hidden aria-label="All agents list view">
