@@ -1,0 +1,158 @@
+/* Shared single-source-of-truth catalog for all 13 ORBITQ agents. */
+window.ORBITQ_AGENTS = [
+  {
+    name: 'ValuePilot',
+    url: 'https://valuepilot-nine.vercel.app/',
+    group: 'audit',
+    tags: ['Audit', 'Value', 'Governance'],
+    domains: ['audit', 'operations'],
+    icon: '↗',
+    color: '#63e0c5',
+    desc: 'Multi-agent business value auditing with evidence, challenge and verdicts.',
+    details: 'ValuePilot deploys a multi-agent auditing workflow to examine business value claims rigorously. It gathers supporting evidence, challenges assumptions from independent perspectives, and delivers structured governance verdicts so teams can make defensible decisions before committing resources.',
+    activity: ['Auditing evidence…', 'Challenging claims…', 'Drafting verdict…']
+  },
+  {
+    name: 'VEYRAxis',
+    url: 'https://veyraxis.vercel.app/',
+    group: 'audit',
+    tags: ['Autonomy', 'Workflow', 'Control'],
+    domains: ['operations'],
+    icon: 'V',
+    color: '#b49bff',
+    desc: 'An autonomous AI operator for workflow execution within defined rules.',
+    details: 'VEYRAxis acts as an autonomous operator built to run multi-step operational workflows reliably inside explicit guardrails. It enforces defined business rules while coordinating execution steps, keeping human teams in control without manual micromanagement.',
+    activity: ['Executing workflow…', 'Checking rule guardrails…', 'Syncing task queue…']
+  },
+  {
+    name: 'Taskflow One',
+    url: 'https://taskflow-one-eosin.vercel.app/',
+    group: 'audit',
+    tags: ['Tasks', 'Planning', 'Execution'],
+    domains: ['engineering', 'operations'],
+    icon: '⇢',
+    color: '#64caff',
+    desc: 'Agent-led task flow to organize work, coordinate steps and move goals toward completion.',
+    details: 'Taskflow One breaks complex goals into structured, coordinated steps that move work steadily from plan to execution. It organizes priorities, tracks dependencies across tasks, and helps engineering and operations teams maintain momentum without losing clarity.',
+    activity: ['Coordinating steps…', 'Planning next action…', 'Tracking progress…']
+  },
+  {
+    name: 'AutoEvalAI',
+    url: 'https://autoevalai.vercel.app/',
+    group: 'audit',
+    tags: ['Evaluate', 'Improve', 'Adapt'],
+    domains: ['evaluation', 'knowledge'],
+    icon: '∞',
+    color: '#a4a0ff',
+    desc: 'An agentic evaluation experience focused on assessing outcomes and enabling continuous improvement.',
+    details: 'AutoEvalAI continuously examines agent and workflow outcomes to surface gaps, regressions, and opportunities to improve. By turning evaluation into an adaptive feedback loop, it helps teams refine quality and reliability over successive iterations.',
+    activity: ['Assessing outcomes…', 'Refining feedback loop…', 'Adapting criteria…']
+  },
+  {
+    name: 'SandboxGuard AI',
+    url: 'https://sandboxgaurdai.vercel.app/',
+    group: 'audit',
+    tags: ['Security', 'Isolation', 'Policy'],
+    domains: ['security', 'engineering'],
+    icon: '⬡', color: '#8ad7ff',
+    desc: 'A security and governance layer to isolate, scan and approve agent actions.',
+    details: 'SandboxGuard AI wraps autonomous agent execution in a protective security and policy layer. Every proposed action can be isolated in a controlled sandbox, scanned against safety policies, and approved before touching production systems.',
+    activity: ['Scanning policies…', 'Isolating action sandbox…', 'Verifying permissions…']
+  },
+  {
+    name: 'TeamNexus AI',
+    url: 'https://teamnexusai.vercel.app/',
+    group: 'audit',
+    tags: ['Team', 'Governance', 'Scale'],
+    domains: ['operations', 'knowledge'],
+    icon: '♧',
+    color: '#b49bff',
+    desc: 'An enterprise agent control plane for shared, governed and measurable AI adoption.',
+    details: 'TeamNexus AI provides a centralized control plane so organizations can share, govern, and scale AI agents across teams safely. It aligns usage with organizational standards while making adoption visible and measurable for stakeholders.',
+    activity: ['Aligning team policies…', 'Monitoring control plane…', 'Orchestrating workspace…']
+  },
+  {
+    name: 'Incidenta AI',
+    url: 'https://incidentaai.vercel.app/',
+    group: 'audit',
+    tags: ['Incident', 'RCA', 'Resolve'],
+    domains: ['engineering', 'operations'],
+    icon: '⌁',
+    color: '#ffbd73',
+    desc: 'Autonomous incident investigation and resolution with root-cause analysis.',
+    details: 'Incidenta AI accelerates operational incident response by autonomously investigating signals, correlating anomalies, and tracing root causes. It guides engineering teams from alert to structured root-cause analysis and practical resolution steps.',
+    activity: ['Investigating logs…', 'Running RCA trace…', 'Preparing resolution…']
+  },
+  {
+    name: 'TwinForge AI',
+    url: 'https://twinforgeai.vercel.app/',
+    group: 'audit',
+    tags: ['Simulation', 'Impact', 'Risk'],
+    domains: ['engineering', 'security'],
+    icon: '◇',
+    color: '#60ddf4',
+    desc: 'Engineering simulation with a living digital twin to assess impact and risk before execution.',
+    details: 'TwinForge AI maintains a living digital twin so teams can rehearse changes safely before rolling them out. By simulating downstream impact and highlighting risk early, it reduces unexpected failures in complex engineering environments.',
+    activity: ['Simulating twin state…', 'Mapping impact paths…', 'Scoring change risk…']
+  },
+  {
+    name: 'Mnemora AI',
+    url: 'https://mnemoraai.vercel.app/',
+    group: 'audit',
+    tags: ['Memory', 'Knowledge', 'Continuity'],
+    domains: ['knowledge', 'operations'],
+    icon: '▱',
+    color: '#9c9bff',
+    desc: 'Multi-agent organizational memory for preserving, verifying and retrieving trusted knowledge.',
+    details: 'Mnemora AI serves as a multi-agent memory layer that preserves institutional knowledge across teams and workflows. It verifies context before storing it and retrieves trusted insights on demand so critical decisions never lose continuity.',
+    activity: ['Verifying knowledge…', 'Indexing memory graph…', 'Retrieving context…']
+  },
+  {
+    name: 'AI Interviewer',
+    url: 'https://ai-interviewer-psi-eight.vercel.app/',
+    group: 'evaluation',
+    tags: ['Interview', 'Assessment', 'Talent'],
+    domains: ['evaluation'],
+    icon: '◉',
+    color: '#b49bff',
+    desc: 'AI-driven interviewing and assessment for evaluating candidate skills and responses.',
+    details: 'AI Interviewer conducts structured, AI-guided candidate interviews that probe skills consistently and fairly. It evaluates responses against clear criteria to help hiring and assessment teams gather deeper, more comparable talent insights.',
+    activity: ['Evaluating response…', 'Reviewing rubric match…', 'Scoring competencies…']
+  },
+  {
+    name: 'PyAIEvalX',
+    url: 'https://pyaievalx.vercel.app/',
+    group: 'evaluation',
+    tags: ['Python', 'Analytics', 'Skills'],
+    domains: ['evaluation', 'engineering'],
+    icon: '⌘',
+    color: '#71caff',
+    desc: 'Python and data analytics self-assessment with structured evaluation.',
+    details: 'PyAIEvalX offers structured self-assessment for Python programming and data analytics proficiency. It reviews practical problem-solving skills and highlights concrete strengths and areas to sharpen across analytical workflows.',
+    activity: ['Checking Python logic…', 'Validating analytics…', 'Generating summary…']
+  },
+  {
+    name: 'AgentForge',
+    url: 'https://agentforge-murex.vercel.app/',
+    group: 'evaluation',
+    tags: ['Coding', 'Assessment', 'Practice'],
+    domains: ['evaluation', 'engineering'],
+    icon: '⬡',
+    color: '#b49bff',
+    desc: 'An agentic Python mock assessment for evaluating coding ability.',
+    details: 'AgentForge delivers an interactive, agentic Python mock assessment designed to test real coding ability under realistic scenarios. It evaluates code quality and logic automatically so developers can practice effectively and measure readiness.',
+    activity: ['Running code checks…', 'Analyzing complexity…', 'Drafting feedback…']
+  },
+  {
+    name: 'ProfileX AI',
+    url: 'https://profilexai.vercel.app/',
+    group: 'evaluation',
+    tags: ['Profile', 'Evaluation', 'Insights'],
+    domains: ['evaluation', 'operations'],
+    icon: '▣',
+    color: '#71baff',
+    desc: 'Universal profile evaluation with structured and actionable insights.',
+    details: 'ProfileX AI performs structured evaluations across diverse professional and technical profiles. It synthesizes key signals into clear, actionable insights that make reviewing, comparing, and improving profiles faster and more consistent.',
+    activity: ['Parsing profile signals…', 'Synthesizing insights…', 'Structuring report…']
+  }
+];

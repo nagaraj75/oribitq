@@ -289,6 +289,9 @@
     cancelAnimationFrame(rafId);
     window.removeEventListener('resize', size);
     if (ac) { try { ac.close(); } catch (e) {} ac = null; }
+    if (document.activeElement && root.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
     root.classList.add('os-exiting');
     root.setAttribute('aria-hidden', 'true');
     document.documentElement.classList.remove('intro-active');

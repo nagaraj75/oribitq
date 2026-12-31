@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050814" />
+  <meta name="description"
+    content="ORBITQ Agent Factory — explore all 13 AI agents inside a futuristic interactive laboratory." />
+  <title>ORBITQ — Agent Factory Lab</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%23070b16'/%3E%3Ccircle cx='24' cy='24' r='11' stroke='%2365cfff' stroke-width='2.5'/%3E%3Cellipse cx='24' cy='24' rx='19' ry='7' transform='rotate(-28 24 24)' stroke='%239a75ff' stroke-width='2'/%3E%3Ccircle cx='33' cy='15' r='3.5' fill='%23a18bff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="agent-factory.css" />
+</head>
+
+<body class="lab-body">
+  <!-- Full-Viewport Interactive Photoreal Lab Stage -->
+  <main class="lab-viewport" aria-label="Interactive ORBITQ Agent Factory Laboratory">
+    <div class="lab-stage" id="lab-stage">
+      <img class="lab-bg" src="assets/agent-factory-lab-bg.jpg"
+        alt="ORBITQ Agent Factory futuristic laboratory with 9 cyan auditing workstations, 4 violet robotic testing pods, scientists, and hovering drones"
+        draggable="false" />
+      <div class="lab-ambient-scan" aria-hidden="true"></div>
+      <div class="lab-vignette" aria-hidden="true"></div>
+      <div class="lab-hotspots" id="lab-hotspots" role="group" aria-label="Agent workstation screens"></div>
+    </div>
+  </main>
+
+  <!-- Top Frosted HUD Bar -->
+  <header class="lab-topbar">
+    <a class="lab-brand" href="index.html" aria-label="Back to ORBITQ home">
+      <span class="brand-mark"><svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="12" />
+          <ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)" />
+          <circle class="planet" cx="34" cy="14" r="4" />
+        </svg></span>
+      <span class="lab-brand-text"><strong>ORBITQ</strong><small>AGENT FACTORY</small></span>
+    </a>
+
+    <div class="lab-filters" role="tablist" aria-label="Filter agents in lab">
+      <button class="filter active" data-filter="all">All agents <b>13</b></button>
+      <button class="filter" data-filter="audit">Auditing &amp; Autonomous <b>9</b></button>
+      <button class="filter" data-filter="evaluation">Agentic Evaluators <b>4</b></button>
+      <button class="filter" data-filter="domain:security">◈ Security</button>
+      <button class="filter" data-filter="domain:engineering">⌘ Engineering</button>
+      <button class="filter" data-filter="domain:operations">◎ Operations</button>
+      <button class="filter" data-filter="domain:evaluation">◇ Evaluation</button>
+      <button class="filter" data-filter="domain:knowledge">▣ Knowledge</button>
+    </div>
+
+    <div class="lab-actions">
+      <button class="lab-pill-btn" id="lab-view-toggle" type="button" aria-pressed="false">List view</button>
+      <a class="lab-pill-btn" href="index.html">← Home</a>
+    </div>
+  </header>
+
+  <!-- Bottom-Left Wing Legend & View Controls -->
+  <div class="lab-hud-left" aria-label="Lab controls">
+    <div class="lab-status-line">
+      <span class="lab-wing-dot cyan"></span> Auditing (9)
+      <span class="lab-sep">·</span>
+      <span class="lab-wing-dot violet"></span> Evaluators (4)
+      <span class="lab-sep">·</span>
+      <span id="lab-visible-count">13 visible</span>
+    </div>
+    <div class="lab-control-row">
+      <button class="lab-mini-btn" id="lab-reset-view" type="button">Reset view</button>
+      <span class="lab-hint">Click any screen to focus · ← / → to switch</span>
+    </div>
+  </div>
+
+  <!-- Upper-Middle Spotlight Screen (shows rich details on hover or click) -->
+  <section class="lab-spotlight" id="lab-spotlight" aria-live="polite" aria-label="Agent spotlight details">
+    <div class="ls-top">
+      <div class="ls-icon" id="ls-icon">↗</div>
+      <div class="ls-head">
+        <div class="ls-title-row">
+          <h2 id="ls-name">ValuePilot</h2>
+          <span class="ls-group" id="ls-group">Auditing &amp; Autonomous</span>
+        </div>
+        <div class="ls-live-row">
+          <i class="li-live-dot"></i>
+          <span id="ls-activity">Auditing evidence…</span>
+        </div>
+      </div>
+      <a class="li-visit ls-visit" id="ls-visit" href="https://valuepilot-nine.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Agent ↗</a>
+    </div>
+    <p class="ls-details" id="ls-details">ValuePilot deploys a multi-agent auditing workflow to examine business value claims rigorously. It gathers supporting evidence, challenges assumptions from independent perspectives, and delivers structured governance verdicts so teams can make defensible decisions before committing resources.</p>
+    <div class="ls-bottom">
+      <div class="li-tags ls-tags" id="ls-tags"></div>
+      <div class="li-live-bar ls-bar"><i></i></div>
+    </div>
+  </section>
+
+  <!-- Mobile Quick Station Strip -->
+  <div class="lab-mobile-stations" id="lab-mobile-stations" aria-label="Quick select agent station"></div>
+
+  <!-- Compact Bottom-Right Quick Switcher (full details on mobile) -->
+  <aside class="lab-inspector" id="lab-inspector" aria-live="polite" aria-label="Selected agent quick controls">
+    <div class="li-top">
+      <div class="li-icon" id="li-icon">↗</div>
+      <div class="li-title-wrap">
+        <h1 id="li-name">ValuePilot</h1>
+        <span class="li-group" id="li-group">Auditing &amp; Autonomous</span>
+      </div>
+      <div class="li-nav">
+        <button id="li-prev" type="button" aria-label="Previous agent">‹</button>
+        <button id="li-next" type="button" aria-label="Next agent">›</button>
+      </div>
+    </div>
+    <p class="li-mobile-desc" id="li-desc">ValuePilot deploys a multi-agent auditing workflow to examine business value claims rigorously.</p>
+    <div class="li-live li-mobile-live" aria-label="Agent running status">
+      <div class="li-live-row"><i class="li-live-dot"></i><span id="li-activity">Auditing evidence…</span></div>
+      <div class="li-live-bar"><i></i></div>
+    </div>
+    <div class="li-tags li-mobile-tags" id="li-tags"></div>
+    <div class="li-footer">
+      <span class="li-status"><i></i> Active</span>
+      <a class="li-visit" id="li-visit" href="https://valuepilot-nine.vercel.app/" target="_blank"
+        rel="noopener noreferrer">Visit Agent ↗</a>
+    </div>
+  </aside>
+
+  <!-- Accessible Centered List View Fallback / Toggle -->
+  <section class="lab-list-view" id="lab-list-view" hidden aria-label="All agents list view">
+    <div class="lab-list-inner">
+      <div class="section-heading">
+        <div><span class="section-line blue"></span>
+          <h2>Auditing &amp; Autonomous Intelligence <em id="list-audit-count">(9)</em></h2>
+          <p>Agents for governance, security, operations, reliability and engineering intelligence.</p>
+        </div>
+      </div>
+      <div class="agent-grid" id="lab-audit-grid"></div>
+      <div class="section-heading evaluator-heading">
+        <div><span class="section-line violet"></span>
+          <h2>Agentic AI Evaluators <em id="list-eval-count">(4)</em></h2>
+          <p>Intelligent assessment agents for interviews, coding, skills and profile evaluation.</p>
+        </div>
+      </div>
+      <div class="agent-grid evaluator-grid" id="lab-eval-grid"></div>
+      <div class="empty-state" id="lab-empty-state">No agents match that filter.</div>
+    </div>
+  </section>
+
+  <script src="agents-data.js"></script>
+  <script src="agent-factory.js"></script>
+</body>
+
+</html>
