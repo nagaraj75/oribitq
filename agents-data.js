@@ -202,5 +202,29 @@ window.ORBITQ_AGENTS = [
     desc: 'Independent AI agent powering intelligent orchestration and task workflows.',
     details: 'Nexora AI expands the ORBITQ ecosystem with focused multi-step reasoning and workflow orchestration. Launch the live app to explore its interactive experience and domain capabilities.',
     activity: ['Orchestrating nodes…', 'Evaluating paths…', 'Updating live state…']
+  },
+  {
+    name: 'CodeTraceIQ',
+    url: 'https://codetraceiq.vercel.app/',
+    group: 'audit',
+    tags: ['Code', 'Tracing', 'Intelligence'],
+    domains: ['engineering', 'security'],
+    icon: '⌘',
+    color: '#5ce8ff',
+    desc: 'Codebase tracing and engineering intelligence for understanding complex systems.',
+    details: 'CodeTraceIQ brings clarity to software architectures by tracing code paths, dependencies, and behavioral signals across repositories. Explore the live workspace to inspect its tracing workflows and engineering insights.',
+    activity: ['Tracing code paths…', 'Mapping dependencies…', 'Analyzing signals…']
+  },
+  {
+    name: 'Nexus Exit AI',
+    url: 'https://nexus-exit-ai.vercel.app/',
+    group: 'audit',
+    tags: ['Transition', 'Workflow', 'Operations'],
+    domains: ['operations', 'knowledge'],
+    icon: '⟁',
+    color: '#b49bff',
+    desc: 'Guided AI workflow agent for structured transitions, handoffs, and exit operations.',
+    details: 'Nexus Exit AI helps teams run structured, repeatable transition and exit workflows with clear checkpoints and continuity. Launch the live app to explore its guided checklists and operational handoff experience.',
+    activity: ['Reviewing checklist…', 'Coordinating handoff…', 'Tracking completion…']
   }
 ];

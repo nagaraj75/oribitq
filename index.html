@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;500&family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
   <script type="importmap">
     {
       "imports": {
@@ -121,11 +121,81 @@
       </div>
     </section>
 
+    <!-- Two Wings Overview -->
+    <section class="home-wings" aria-label="Agent collections overview">
+      <div class="section-heading">
+        <div>
+          <span class="section-line blue"></span>
+          <h2>Two Specialized Wings</h2>
+          <p>Explore independent AI products organized by mission inside the Agent Factory Lab.</p>
+        </div>
+        <a href="agents.html">Open full Lab <span>→</span></a>
+      </div>
+      <div class="wings-grid">
+        <a class="wing-card wing-cyan" href="agents.html?filter=audit">
+          <div class="wing-top">
+            <span class="wing-pill"><i></i> AUDITING &amp; AUTONOMOUS</span>
+            <strong class="wing-count" data-count-group="audit">13</strong>
+          </div>
+          <h3>Governance, Security &amp; Operations</h3>
+          <p>Autonomous operators, policy guardrails, root-cause investigators, digital-twin simulators, and organizational memory agents built for real workflows.</p>
+          <div class="wing-tags"><span>Audit</span><span>Security</span><span>Engineering</span><span>Operations</span><span>Knowledge</span></div>
+          <span class="wing-cta">Enter Auditing Wing <span>→</span></span>
+        </a>
+        <a class="wing-card wing-violet" href="agents.html?filter=evaluation">
+          <div class="wing-top">
+            <span class="wing-pill"><i></i> AGENTIC AI EVALUATORS</span>
+            <strong class="wing-count" data-count-group="evaluation">4</strong>
+          </div>
+          <h3>Assessment, Coding &amp; Profile Intelligence</h3>
+          <p>Structured evaluation pods for interviewing, Python &amp; analytics skills, agentic coding assessments, and actionable profile insights.</p>
+          <div class="wing-tags"><span>Interviews</span><span>Python</span><span>Coding</span><span>Profiles</span></div>
+          <span class="wing-cta">Enter Evaluators Wing <span>→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Factory Lab Visual Preview Banner -->
+    <section class="home-lab-banner" aria-label="ORBITQ Agent Factory preview">
+      <a class="lab-banner-card" href="agents.html">
+        <img src="assets/agent-factory-lab-bg.jpg" alt="ORBITQ Agent Factory futuristic laboratory" loading="lazy" />
+        <div class="lab-banner-scrim"></div>
+        <div class="lab-banner-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> LIVE INTERACTIVE LAB</div>
+          <h2>Step inside the <span>Agent Factory.</span></h2>
+          <p>Inspect every running station, hover any screen to reveal full capabilities, and launch independent agents in one click.</p>
+          <span class="button primary">Enter the Agent Factory Lab <span>→</span></span>
+        </div>
+      </a>
+    </section>
+
+    <!-- How ORBITQ Works (3 crisp steps) -->
+    <section class="home-steps" aria-label="How ORBITQ works">
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h3>Enter the Lab</h3>
+          <p>Browse both wings inside the interactive factory floor with smoothly scrolling agent stations and live filters.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h3>Inspect Any Screen</h3>
+          <p>Hover or click any monitor to drop down the holographic curtain with full capabilities and active status details.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h3>Launch Directly</h3>
+          <p>Every ORBITQ agent is an independent production app—jump straight into its live workspace in one click.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="about-band" id="about"><div class="about-icon">✧</div><div class="about-points"><div><b>Purpose-built</b><span>Created to solve real-world challenges</span></div><div><b>Independent</b><span>Every agent is its own product</span></div><div><b>Explore freely</b><span>Find the right intelligence for your task</span></div></div><div class="closing"><h2>One destination.<br><span>Many intelligences.</span></h2><p>Welcome to the ORBITQ Agent Universe.</p></div></section>
   </main>
   <footer><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-28 24 24)"/><circle class="planet" cx="34" cy="14" r="4"/></svg></span><span>ORBITQ</span></a><span>Independent intelligence. Purpose-built products.</span><span>© <span id="year"></span> ORBITQ</span></footer>
-  <script src="intro-onespark.js"></script>
-  <script src="script.js"></script>
-  <script type="module" src="orbitq-3d.js"></script>
+  <script src="agents-data.js?v=4"></script>
+  <script src="intro-onespark.js?v=4"></script>
+  <script src="script.js?v=4"></script>
+  <script type="module" src="orbitq-3d.js?v=4"></script>
 </body>
 </html>

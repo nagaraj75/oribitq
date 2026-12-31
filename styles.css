@@ -549,3 +549,80 @@ html.intro-active,body.intro-active{overflow:hidden!important}
 #onespark-intro button:focus-visible{outline:3px solid var(--os-accent);outline-offset:3px}
 #onespark-intro #os-bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));pointer-events:none;z-index:6}
 #onespark-intro #os-bar button{min-height:40px;padding:0 18px;font-size:13px}
+
+/* ==========================================================================
+   Homepage Sections (Two Wings + Lab Preview Banner + How It Works)
+   ========================================================================== */
+.home-wings,.home-lab-banner,.home-steps{max-width:1500px;margin:0 auto;padding:0 5% 44px}
+.wings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wing-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:24px 26px 22px;
+  border-radius:18px;
+  text-decoration:none;
+  color:#f4f7ff;
+  background:linear-gradient(155deg,rgba(14,24,52,.78),rgba(6,11,24,.90));
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(98,196,255,.24);
+  box-shadow:0 14px 36px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.08);
+  overflow:hidden;
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.wing-card:hover{transform:translateY(-4px)}
+.wing-cyan:hover{border-color:rgba(82,220,255,.65);box-shadow:0 18px 42px rgba(0,0,0,.46),0 0 28px rgba(72,190,255,.2)}
+.wing-violet{border-color:rgba(168,120,255,.28)}
+.wing-violet:hover{border-color:rgba(186,140,255,.68);box-shadow:0 18px 42px rgba(0,0,0,.46),0 0 28px rgba(164,112,255,.22)}
+.wing-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wing-pill{display:inline-flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;color:#9cd8ff}
+.wing-pill i{width:7px;height:7px;border-radius:50%;background:#4bd7ff;box-shadow:0 0 10px #4bd7ff}
+.wing-violet .wing-pill{color:#cbb0ff}
+.wing-violet .wing-pill i{background:#b07cff;box-shadow:0 0 10px #b07cff}
+.wing-count{font-family:'Space Grotesk',sans-serif;font-size:28px;color:#fff;line-height:1}
+.wing-card h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px;letter-spacing:-.015em}
+.wing-card p{margin:0;font-size:13px;line-height:1.58;color:#b2c2de;flex:1}
+.wing-tags{display:flex;flex-wrap:wrap;gap:6px}
+.wing-tags span{font-size:10px;color:#c9daf6;background:rgba(20,36,70,.72);border:1px solid rgba(110,166,255,.2);border-radius:999px;padding:4px 9px}
+.wing-cta{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#8be4ff;margin-top:4px}
+.wing-violet .wing-cta{color:#c9a6ff}
+
+.lab-banner-card{
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:270px;
+  border-radius:20px;
+  overflow:hidden;
+  text-decoration:none;
+  color:#fff;
+  border:1px solid rgba(105,186,255,.32);
+  box-shadow:0 20px 50px rgba(0,0,0,.48);
+}
+.lab-banner-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;transition:transform .6s ease}
+.lab-banner-card:hover img{transform:scale(1.03)}
+.lab-banner-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,8,20,.92) 0%,rgba(6,12,30,.72) 48%,rgba(6,12,30,.28) 100%)}
+.lab-banner-copy{position:relative;z-index:2;max-width:540px;padding:34px 38px}
+.lab-banner-copy h2{margin:0 0 10px;font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.03em;line-height:1.1}
+.lab-banner-copy h2 span{background:linear-gradient(90deg,#4bd7ff,#a87cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab-banner-copy p{margin:0 0 20px;font-size:14px;line-height:1.58;color:#c2d2ec}
+
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step-card{
+  padding:20px 22px;
+  border-radius:16px;
+  background:rgba(10,18,40,.62);
+  border:1px solid rgba(105,168,255,.18);
+  box-shadow:inset 0 1px rgba(255,255,255,.05);
+}
+.step-num{display:inline-block;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;color:#66d9ff;margin-bottom:8px}
+.step-card h3{margin:0 0 6px;font-family:'Space Grotesk',sans-serif;font-size:16px;color:#fff}
+.step-card p{margin:0;font-size:12.5px;line-height:1.55;color:#aec0dc}
+
+@media(max-width:900px){
+  .wings-grid,.steps-grid{grid-template-columns:1fr}
+  .lab-banner-card{min-height:240px}
+  .lab-banner-copy{padding:26px 22px}
+}

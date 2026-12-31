@@ -80,6 +80,25 @@ if (menuToggle) menuToggle.addEventListener('click', () => document.querySelecto
 const yearEl = document.querySelector('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+// Sync dynamic agent counts on index.html from agents-data.js
+if (Array.isArray(window.ORBITQ_AGENTS)) {
+  const list = window.ORBITQ_AGENTS;
+  const auditN = list.filter(a => a.group === 'audit').length;
+  const evalN = list.filter(a => a.group === 'evaluation').length;
+  const statTotal = document.querySelector('.stats div:first-child strong');
+  if (statTotal) statTotal.textContent = String(list.length);
+  const wingAudit = document.querySelector('[data-count-group="audit"]');
+  if (wingAudit) wingAudit.textContent = String(auditN);
+  const wingEval = document.querySelector('[data-count-group="evaluation"]');
+  if (wingEval) wingEval.textContent = String(evalN);
+  const holoAud = document.querySelector('.hf-blue b');
+  if (holoAud) holoAud.textContent = String(auditN);
+  const holoEvl = document.querySelector('.hf-violet b');
+  if (holoEvl) holoEvl.textContent = String(evalN);
+  const holoTotal = document.querySelector('.holo-metrics div:first-child strong');
+  if (holoTotal) holoTotal.textContent = String(list.length);
+}
+
 // Safety fallback: if Three.js CDN or WebGL is blocked/offline, uncover homepage gracefully.
 setTimeout(() => {
   const intro = document.getElementById('gateway-intro');

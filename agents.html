@@ -15,8 +15,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="agent-factory.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="agent-factory.css?v=4" />
 </head>
 
 <body class="lab-body">
@@ -71,17 +71,12 @@
     </div>
     <div class="lab-control-row">
       <button class="lab-mini-btn" id="lab-reset-view" type="button">Reset view</button>
-      <div class="lab-sector-nav" id="lab-sector-nav" hidden>
-        <button class="lab-mini-btn" id="lab-sector-prev" type="button" aria-label="Previous lab sector">‹</button>
-        <span id="lab-sector-label">Sector 1 / 2</span>
-        <button class="lab-mini-btn" id="lab-sector-next" type="button" aria-label="Next lab sector">›</button>
-      </div>
-      <span class="lab-hint">Click any screen to focus · ← / → to switch</span>
+      <span class="lab-hint">Hover or click any screen to inspect · ← / → to switch</span>
     </div>
   </div>
 
-  <!-- Top Drop-Down Holographic Curtain (all agent details retained) -->
-  <section class="lab-curtain" id="lab-spotlight" aria-live="polite" aria-label="Agent details curtain">
+  <!-- Top Drop-Down Holographic Curtain (starts CLOSED until hover/click) -->
+  <section class="lab-curtain is-closed" id="lab-spotlight" aria-live="polite" aria-hidden="true" aria-label="Agent details curtain">
     <div class="lc-inner">
       <div class="ls-top">
         <div class="ls-icon" id="ls-icon">↗</div>
@@ -136,8 +131,8 @@
     </div>
   </section>
 
-  <script src="agents-data.js"></script>
-  <script src="agent-factory.js"></script>
+  <script src="agents-data.js?v=4"></script>
+  <script src="agent-factory.js?v=4"></script>
 </body>
 
 </html>

@@ -89,14 +89,14 @@ body.lab-body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-width: 78px;
-  padding: 5px 9px;
-  border-radius: 10px;
+  gap: 5px;
+  min-width: 112px;
+  padding: 8px 14px 7px;
+  border-radius: 12px;
   border: 1px solid rgba(92, 210, 255, 0.58);
-  background: rgba(5, 13, 32, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(5, 13, 32, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #f4f9ff;
   cursor: pointer;
   box-shadow: 0 0 18px rgba(75, 200, 255, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -132,7 +132,7 @@ body.lab-body {
 
 .lab-station-name {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: #fff;
@@ -171,14 +171,14 @@ body.lab-body {
   outline-offset: 3px;
 }
 
-/* Staggered compact sizing for distant center stations so zero overlap occurs */
+/* Staggered sizing for mid/upper stations — larger & easier to read without overlap */
 .lab-station.is-far {
-  padding: 4px 7px;
-  min-width: 64px;
+  padding: 6.5px 11px 6px;
+  min-width: 88px;
 }
 
 .lab-station.is-far .lab-station-name {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .lab-station.is-far .lab-station-task {
@@ -192,11 +192,11 @@ body.lab-body {
 
 /* Live running task line + subtle animated activity bar inside each monitor */
 .lab-station-task {
-  font-size: 8px;
+  font-size: 9.5px;
   letter-spacing: 0.02em;
-  color: rgba(196, 226, 255, 0.86);
+  color: rgba(196, 226, 255, 0.88);
   white-space: nowrap;
-  max-width: 132px;
+  max-width: 156px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -398,6 +398,122 @@ body.lab-body {
 
 .lab-curtain.is-switching .lc-inner {
   animation: curtainDrop 0.36s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Starts completely hidden until user hovers or clicks an agent screen */
+.lab-curtain {
+  transition: transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.36s ease, box-shadow 0.3s ease;
+}
+.lab-curtain.is-closed {
+  transform: translateY(-105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Smooth continuous auto-scrolling agent monitor stream (scales infinitely) */
+.lab-marquee-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 72px;
+  z-index: 12;
+  overflow: hidden;
+  padding: 10px 0 12px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+.lab-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  will-change: transform;
+  animation: labMarqueeScroll var(--marquee-dur, 48s) linear infinite;
+}
+.lab-marquee-wrap:hover .lab-marquee-track,
+.lab-marquee-wrap:focus-within .lab-marquee-track,
+.lab-marquee-wrap.is-paused .lab-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes labMarqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.lab-stream-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 158px;
+  padding: 9px 13px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(92, 210, 255, 0.45);
+  background: rgba(5, 13, 32, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f4f9ff;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 0 18px rgba(75, 200, 255, 0.18), 0 8px 20px rgba(0, 0, 0, 0.42);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+}
+.lab-stream-card.is-eval {
+  border-color: rgba(176, 124, 255, 0.52);
+  background: rgba(18, 9, 38, 0.82);
+  box-shadow: 0 0 18px rgba(164, 112, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+.lab-stream-card:hover,
+.lab-stream-card.is-selected {
+  transform: translateY(-4px) scale(1.04);
+  border-color: #82efff;
+  box-shadow: 0 0 26px rgba(82, 226, 255, 0.55), 0 10px 24px rgba(0, 0, 0, 0.58);
+}
+.lab-stream-card.is-eval:hover,
+.lab-stream-card.is-eval.is-selected {
+  border-color: #d2abff;
+  box-shadow: 0 0 26px rgba(182, 128, 255, 0.62), 0 10px 24px rgba(0, 0, 0, 0.58);
+}
+.lab-stream-card.is-dimmed { opacity: 0.2; filter: saturate(0.2); }
+
+/* Show static on-screen hotspot badges directly on top of the glowing lab monitors */
+.lab-hotspots { display: block; }
+.lab-marquee-wrap { display: none !important; }
+
+.lab-station.is-dimmed {
+  display: none;
+}
+
+/* Wall-mounted holographic glass-gallery displays (for upper row + Mnemora AI) */
+.lab-station.is-mounted {
+  border-radius: 8px;
+  padding: 8px 14px 7px;
+  min-width: 108px;
+  background: linear-gradient(180deg, rgba(12, 34, 68, 0.78), rgba(6, 16, 38, 0.88));
+  border: 1px solid rgba(98, 214, 255, 0.52);
+  box-shadow:
+    0 0 0 3px rgba(72, 180, 255, 0.1),
+    0 0 24px rgba(75, 200, 255, 0.28),
+    inset 0 1px rgba(180, 240, 255, 0.35);
+}
+.lab-station.is-mounted:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(98, 214, 255, 0.55), transparent);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .lab-curtain.is-closed { transform: translateY(105%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-marquee-wrap { overflow-x: auto; }
+  .lab-marquee-track { animation: none !important; }
 }
 
 @keyframes curtainDrop {
